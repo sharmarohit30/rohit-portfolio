@@ -40,7 +40,12 @@ function installSweep(stage) {
     if(!link) return reset();
     const bounds = stage.getBoundingClientRect();
     targetX = clamp(event.clientX - bounds.left, 85, bounds.width-85);
-    targetY = clamp(event.clientY - bounds.top, 100, bounds.height-92);
+    // Keep the illustration above the title. The lower half stays solid
+    // red for readable inverted type, even over the second line.
+    const title = link.querySelector('.name');
+    const baseline = title ? title.getBoundingClientRect().top - bounds.top : bounds.height;
+    const limit = Math.max(95, baseline - 4);
+    targetY = clamp(event.clientY - bounds.top - 42, 95, limit);
     if(!current){
       x = targetX;
       y = targetY;
