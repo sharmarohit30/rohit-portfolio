@@ -6,27 +6,13 @@ Open index.html directly, or run `python3 -m http.server 8080` in this folder an
 
 The contact form posts to https://formspree.io/f/xrpklkop. The browser validates the fields and shows delivery status. Without JavaScript the form submits directly to Formspree. Check the destination inbox and Formspree submissions after deployment.
 
-## Reuse the hover preview
+## Project gallery and Help Centre
 
-Load sweep.css after your own base styles and load sweep.js before your initialization script. Use the structure below. Repeat the button inside #rows for each project, changing data-image, the object image and the label. The buttons in this portfolio open case studies. For navigation replace each button with an anchor containing an href.
+Edit the projects array in main.js to manage public links, artwork, summaries, setup steps and FAQs. The same links are displayed in the project case study and Help Centre. Use only trusted content in the array.
 
-```html
-<div class="sweep">
-  <div class="sweep-card" aria-hidden="true"><img alt=""></div>
-  <div id="rows">
-    <button class="row" type="button" data-image="assets/camera.svg">
-      <img class="object" src="assets/camera.svg" alt="">
-      <span class="name">Vision Studio</span>
-    </button>
-  </div>
-</div>
-<script src="sweep.js"></script>
-<script>
-  const resetSweep = installSweep(document.querySelector('.sweep'));
-</script>
-```
+The Help Centre lets each visitor save additional HTTPS bookmarks per project in local browser storage. These links appear in that browser’s case study and can be removed in the Help Centre. They are never published to other visitors or sent to Formspree.
 
-The preview stays behind the lettering. Keep the card and text in the same stacking context. The difference blend on white creates a cyan complement over red. Call resetSweep() before replacing links. Touch and reduced-motion users see still illustrations.
+sweep.js handles pointer motion. sweep.css controls zoom, the brief red entrance and the project summary. Click, tap or use Enter to open the case study. Escape dismisses it.
 
 ## Publish
 

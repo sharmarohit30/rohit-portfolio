@@ -6,7 +6,7 @@
 function installSweep(stage) {
   const card = stage.querySelector('.sweep-card');
   const subject = card.querySelector('img');
-  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const motion = matchMedia('(hover:hover) and (pointer:fine)');
   let current, frame, lastTime, x, y, targetX, targetY, tilt = 0;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
@@ -40,12 +40,7 @@ function installSweep(stage) {
     if(!link) return reset();
     const bounds = stage.getBoundingClientRect();
     targetX = clamp(event.clientX - bounds.left, 85, bounds.width-85);
-    // Keep the illustration above the title. The lower half stays solid
-    // red for readable inverted type, even over the second line.
-    const title = link.querySelector('.name');
-    const baseline = title ? title.getBoundingClientRect().top - bounds.top : bounds.height;
-    const limit = Math.max(95, baseline - 4);
-    targetY = clamp(event.clientY - bounds.top - 42, 95, limit);
+    targetY = clamp(event.clientY - bounds.top, 88, bounds.height - 88);
     if(!current){
       x = targetX;
       y = targetY;
@@ -56,9 +51,12 @@ function installSweep(stage) {
       current = link;
       current.classList.add('tracking');
       subject.src = current.dataset.image;
+      // Replay the short entrance once per project, then leave its text clear.
+      card.classList.remove('show');
+      void card.offsetWidth;
       card.classList.add('show');
     }
-    if(!frame){
+    if(!frame && !matchMedia('(prefers-reduced-motion:reduce)').matches){
       lastTime = performance.now() - 16.67;
       draw(performance.now());
     }
@@ -70,7 +68,9 @@ function installSweep(stage) {
   stage.addEventListener('pointercancel', reset);
   window.addEventListener('blur', reset);
   window.addEventListener('resize', reset);
-  window.addEventListener('scroll', reset, {passive:true});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape') reset();
+  });
   motion.addEventListener('change', reset);
   return reset;
 }

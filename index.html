@@ -10,41 +10,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<link rel="stylesheet" href="sweep.css?v=3">
-<script defer src="sweep.js?v=3"></script>
-<script defer src="main.js?v=3"></script>
+<link rel="stylesheet" href="sweep.css?v=4">
+<script defer src="sweep.js?v=4"></script>
+<script defer src="main.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
 <a href="#top" class="brand" aria-label="Rohit Sharma home"><img src="assets/sun.svg" alt="">RS</a>
-<nav><a href="#work">Work</a><a href="#craft">Craft</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
-<div class="local mono"><i></i> Jaipur, IN <time></time> IST</div>
+<div class="local mono">Jaipur, India<br><time></time> IST</div>
+<nav><a href="#work">Projects</a><a href="#craft">Skills</a><a href="#about">About</a><a href="#help">Help Centre</a></nav>
+<a href="#contact" class="solid">Contact ↗</a>
 </header>
 <main id="main">
 <section class="hero wrap">
 <div class="intro">
 <div class="eyebrow mono"><span></span>AI Engineer &amp; Creative Developer</div>
-<h1><span>Rohit</span> <span>Sharma<b>.</b></span></h1>
-<p>I build computer vision tools and web interfaces that make complex data easier to work with.</p>
-<div class="actions"><a class="solid" href="#work">View work <span>↓</span></a><a class="under" href="#contact">Get in touch <span>↗</span></a></div>
+<h1><span>Rohit <em>Sharma</em><b>.</b></span></h1>
 </div>
-<figure><div class="arch"><div><img src="assets/jaipur.webp" width="1440" height="1620" alt="An illustrated hill fort reflected in a lake at sunset in Jaipur"></div></div>
-<figcaption class="mono">Fig. 01 <em></em> Jaipur, Rajasthan</figcaption></figure>
-<div class="heroBottom mono"><a href="#work"><span>↓</span> Scroll to explore</a><span>26°54′ N &nbsp; 75°47′ E</span></div>
+<div class="bio">
+<div class="mono"><i></i> Open to roles &amp; internships</div>
+<p>I build tools that find objects in photos, answer questions about spreadsheets and help planners choose how to cut a diamond.</p>
+<div class="actions"><a class="under" href="https://github.com/sharmarohit30">GitHub ↗</a><a class="under" href="#about">About me ↓</a></div>
+</div>
 </section>
-<section id="work" class="block"><div class="wrap">
-<div class="kicker mono">01 / Portfolio</div>
-<h2>Selected <em>work</em></h2>
+<section id="work" class="wrap">
+<div class="project-head"><h2>Selected <em>projects</em></h2>
 <div class="tools"><div id="filters" class="group" aria-label="Project filters"></div>
-<select aria-label="Sort projects" id="sort"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></div>
+<select aria-label="Sort projects" id="sort"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></div></div>
 <div class="sweep">
   <div class="sweep-card" aria-hidden="true"><img alt=""></div>
   <div id="rows"></div>
-</div></div>
+</div>
+<div class="help-line"><span class="mono">2026 / Project index</span><a href="#help">Demos, setup &amp; project links ↗</a></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
@@ -57,6 +58,26 @@
 <section id="about" class="wrap block"><div class="kicker mono">03 / About me</div><h2>Behind the <em>work</em></h2>
 <div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>Working on diamond cutting plans taught me how much the last step matters. A ranking only helps if the planner can see which order a stone fits, change the choice and trust the spreadsheet they take away.</p></div>
 <div class="sandbox"><div id="tabs" class="group"></div><p id="answer" aria-live="polite"></p></div></div></section>
+<section id="help" class="wrap block">
+<div class="kicker mono">04 / Project resources</div>
+<h2>Help <em>Centre</em></h2>
+<div id="helpTabs" class="group" aria-label="Choose a project"></div>
+<div class="grid resources">
+<div id="guide" aria-live="polite"></div>
+<div class="bookmarks">
+<h3>My project links</h3>
+<p>Save extra resources for this project on this browser only.</p>
+<ul id="saved"></ul>
+<form id="bookmark">
+<label>Link name<input name="label" required maxlength="60" placeholder="e.g. Setup notes" pattern=".*\S.*"></label>
+<label>Web address<input name="url" type="url" required maxlength="2048" placeholder="https://" pattern="https://.+"></label>
+<button class="solid">+ Save link</button>
+<span role="status" id="saveStatus"></span>
+</form>
+</div>
+</div>
+<a class="under" href="#contact">Still need help? Contact Rohit ↗</a>
+</section>
 </main>
 <footer id="contact"><div class="wrap block">
 <div class="kicker mono"><i></i> Open to jobs &amp; internships</div>
