@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohit Sharma — AI Engineer & Creative Developer in Jaipur</title>
+<meta name="description" content="Computer vision, data tools and web interfaces by Rohit Sharma, an AI engineer and creative developer based in Jaipur, India.">
+<meta name="theme-color" content="#eae3d2">
+<link rel="icon" href="assets/sun.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+<a href="#top" class="brand" aria-label="Rohit Sharma home"><img src="assets/sun.svg" alt="">RS</a>
+<nav><a href="#work">Work</a><a href="#craft">Craft</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+<div class="local mono"><i></i> Jaipur, IN <time></time> IST</div>
+</header>
+<main id="main">
+<section class="hero wrap">
+<div class="intro">
+<div class="eyebrow mono"><span></span>AI Engineer &amp; Creative Developer</div>
+<h1><span>Rohit</span> <span>Sharma<b>.</b></span></h1>
+<p>I build computer vision tools and web interfaces that make complex data easier to work with.</p>
+<div class="actions"><a class="solid" href="#work">View work <span>↓</span></a><a class="under" href="#contact">Get in touch <span>↗</span></a></div>
+</div>
+<figure><div class="arch"><div><img src="assets/jaipur.webp" width="1440" height="1620" alt="An illustrated hill fort reflected in a lake at sunset in Jaipur"></div></div>
+<figcaption class="mono">Fig. 01 <em></em> Jaipur, Rajasthan</figcaption></figure>
+<div class="heroBottom mono"><a href="#work"><span>↓</span> Scroll to explore</a><span>26°54′ N &nbsp; 75°47′ E</span></div>
+</section>
+<section id="work" class="wrap block">
+<div class="kicker mono">01 / Portfolio</div>
+<h2>Selected <em>work</em></h2>
+<div class="tools"><div id="filters" class="group" aria-label="Project filters"></div>
+<select aria-label="Sort projects" id="sort"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></div>
+<div id="rows"></div>
+</section>
+<section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
+<h2>Skills &amp; <em>craft</em></h2>
+<div class="grid skills">
+<article><h3>Computer vision</h3><p>I train classifiers and test what happens when a busy street or a badly lit photo replaces a clean sample image.</p><small>PyTorch · TorchVision · OpenCV</small></article>
+<article><h3>Data analysis</h3><p>I turn workbooks into queries, rankings and charts that people can check against the original rows.</p><small>Python · pandas · SQL · DuckDB</small></article>
+<article><h3>Web interfaces</h3><p>I design the steps between uploading a file and getting a useful result, including the moments when something goes wrong.</p><small>HTML · CSS · JavaScript · Transformers.js</small></article>
+<article><h3>APIs &amp; testing</h3><p>I connect models to the browser and write tests that follow the same path as someone using the finished tool.</p><small>FastAPI · Playwright · GitHub Actions</small></article>
+</div></section>
+<section id="about" class="wrap block"><div class="kicker mono">03 / About me</div><h2>Behind the <em>work</em></h2>
+<div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>Working on diamond cutting plans taught me how much the last step matters. A ranking only helps if the planner can see which order a stone fits, change the choice and trust the spreadsheet they take away.</p></div>
+<div class="sandbox"><div id="tabs" class="group"></div><p id="answer" aria-live="polite"></p></div></div></section>
+</main>
+<footer id="contact"><div class="wrap block">
+<div class="kicker mono"><i></i> Open to jobs &amp; internships</div>
+<h2>Let’s <em>talk.</em></h2>
+<div class="grid"><div class="details">
+<a href="mailto:sharmarohitjpur@gmail.com" id="email">sharmarohitjpur@gmail.com</a>
+<button id="copy" class="under">Copy email ⧉</button>
+<a href="tel:+919079629303">+91 90796 29303</a>
+<a href="https://github.com/sharmarohit30">GitHub ↗</a>
+</div>
+<form id="message" method="post" action="https://formspree.io/f/xrpklkop">
+<label>Your name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+"></label>
+<label>Message<textarea name="message" required minlength="10" maxlength="2500" rows="3"></textarea></label>
+<button class="solid">Send message ↗</button><p role="status" id="result"></p>
+</form></div>
+<div class="base mono"><span>© 2026 Rohit Sharma</span><span>Jaipur · <time></time> IST</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<dialog aria-labelledby="title" data-lenis-prevent><div class="drawer"><button id="close" aria-label="Close case study">×</button><div id="study"></div></div></dialog>
+<img id="preview" alt="" hidden>
+<div id="ring"></div><div id="dot"></div><div id="toast" role="status"></div>
+</body></html>
