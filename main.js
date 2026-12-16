@@ -5,21 +5,21 @@ const github = 'https://github.com/sharmarohit30/';
 const email = $('#email').textContent;
 const projects = [
   {
-    name:'Vision Studio', art:'vision', role:'Computer vision', categories:['AI/ML','Web engineering'],
+    name:'Vision Studio', art:'vision', image:'assets/camera.svg', firstLine:'Vision', role:'Computer vision', categories:['AI/ML','Web engineering'],
     problem:'Getting a subject out of a photo used to mean switching tools to identify it, trace its outline and edit the background.',
     process:'I put classification, detection and segmentation in one editor. The browser loads pretrained models on demand. I use test photos to check the full path from file upload to a visible prediction.',
     tags:{'Transformers.js':'Runs pretrained models in the browser.',PyTorch:'I used PyTorch to fine-tune a separate pet breed classifier.',Playwright:'Checks detection, classification and segmentation on sample photos.'},
     links:[['Live demo','https://sharmarohit30.github.io/vision-studio/'],['GitHub',github+'vision-studio']]
   },
   {
-    name:'Data Analyst AI Agent',art:'analyst',role:'AI & data engineering',categories:['AI/ML','Experiments'],
+    name:'Data Analyst AI Agent',art:'analyst', image:'assets/terminal.svg', firstLine:'Data Analyst',role:'AI & data engineering',categories:['AI/ML','Experiments'],
     problem:'A revenue chart can look convincing even when it groups the wrong rows. I wanted to see exactly how an answer was calculated.',
     process:'Upload a CSV or workbook, inspect the columns and ask a question. FastAPI serves the interface and DuckDB runs the query locally. The result includes a chart, a table and the SQL. The sample sales walkthrough works without an API key.',
     tags:{FastAPI:'Serves the interface and handles dataset requests.',DuckDB:'Aggregates records in a local database.',SQL:'Shows the grouping and totals behind each result.',pandas:'Reads uploaded files and profiles columns.'},
     links:[['Sales walkthrough',github+'data-analyst-ai-agent#try-the-sales-demo'],['GitHub',github+'data-analyst-ai-agent']]
   },
   {
-    name:'Planning Intelligence',art:'planning',role:'Analytics & web development',categories:['Web engineering'],
+    name:'Planning Intelligence',art:'planning', image:'assets/gem.svg', firstLine:'Planning',role:'Analytics & web development',categories:['Web engineering'],
     problem:'One rough diamond can have dozens of cutting plans. The highest dollar value may leave an urgent order unfilled.',
     process:'I built a browser dashboard that checks stone measurements against open orders and ranks plans by yield, value and demand. Planners can override a selection, review its allocation and export a workbook with their final choices.',
     tags:{JavaScript:'Calculates matches and rankings in the browser.',CSV:'Groups exported stone rows into cutting plans.',Excel:'Keeps order numbers and highlights selected plans for review.'},
@@ -64,10 +64,10 @@ function choices(container,labels,select){
   select(labels[0]);
 }
 
-const dialog=$('dialog'), preview=$('#preview');
+const dialog=$('dialog');
+const resetSweep=installSweep($('.sweep'));
 function openProject(p){
-  preview.hidden=true;
-  $('#ring').style.display=$('#dot').style.display='none';
+  resetSweep();
   $('#study').innerHTML=`<div class="mono">2026 / ${p.role}</div><h2 id="title">${p.name}</h2>
   <img src="assets/${p.art}.svg" alt=""><h3>The problem</h3><p>${p.problem}</p>
   <h3>How I built it</h3><p>${p.process}</p>
@@ -82,31 +82,33 @@ $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
 dialog.onclose=()=>lenis?.start();
 
-const rows=$('#rows'), fine=matchMedia('(pointer:fine) and (hover:hover)').matches && !reduced;
+const rows=$('#rows');
 for(const p of projects){
   const row=document.createElement('button');
   p.row=row;
   row.className='row';
+  row.dataset.image=p.image;
   row.setAttribute('aria-haspopup','dialog');
-  row.innerHTML=`<span class="mono">2026</span><span class="name">${p.name}</span><span class="mono">${p.role}</span><span class="arrow">↗</span>`;
+  row.innerHTML=`<img class="object" src="${p.image}" alt="">
+    <span class="name"><span>${p.firstLine}</span> ${p.name.slice(p.firstLine.length+1)}</span>
+    <span class="mono">2026 / ${p.role} <span class="arrow">↗</span></span>`;
   row.onclick=()=>openProject(p);
-  if(fine){
-    row.onpointerenter=()=>{preview.src='assets/'+p.art+'.svg';preview.hidden=false};
-    row.onpointerleave=()=>preview.hidden=true;
-  }
 }
 let active;
 function render(category){
   active=category;
-  preview.hidden=true;
-  const previous=new Map(Array.from(rows.children,row=>[row,row.getBoundingClientRect().top]));
+  resetSweep();
+  const previous=new Map(Array.from(rows.children,row=>[row,row.getBoundingClientRect()]));
   const list=projects.filter(p=>category==='All'||p.categories.includes(category));
   if($('#sort').value!=='featured')list.sort((a,b)=>a.name.localeCompare(b.name)*($('#sort').value==='reverse'?-1:1));
   rows.replaceChildren(...list.map(p=>p.row));
   if(reduced)return;
   for(const {row} of list){
-    const dy=previous.has(row)?previous.get(row)-row.getBoundingClientRect().top:18;
-    row.animate([{transform:'translateY('+dy+'px)',opacity:previous.has(row)?1:0},{transform:'translateY(0)',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
+    // Animate both axes so sorting also works in the horizontal layout.
+    const before=previous.get(row), after=row.getBoundingClientRect();
+    const dx=before ? before.left-after.left : 0;
+    const dy=before ? before.top-after.top : 18;
+    row.animate([{transform:'translate('+dx+'px,'+dy+'px)',opacity:previous.has(row)?1:0},{transform:'translateY(0)',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'});
   }
 }
 choices($('#filters'),['All','AI/ML','Web engineering','Experiments'],render);
@@ -118,32 +120,6 @@ const notes={
 };
 choices($('#tabs'),Object.keys(notes),label=>$('#answer').textContent=notes[label]);
 
-if(fine){
-  const dot=$('#dot'), ring=$('#ring');
-  let x=0,y=0,rx=0,ry=0,px=0,py=0,frame,over;
-  const transform=(a,b)=>'translate3d('+a+'px,'+b+'px,0)';
-  function follow(){
-    const box=over?.getBoundingClientRect();
-    const tx=box?x+(box.left+box.width/2-x)*.18:x;
-    const ty=box?y+(box.top+box.height/2-y)*.18:y;
-    rx+=(tx-rx)*.23;ry+=(ty-ry)*.23;
-    ring.style.transform=transform(rx,ry)+' scale('+(box?1.6:1)+')';
-    const ax=Math.max(0,Math.min(innerWidth-324,x+25)),ay=y>245?y-240:y+22;
-    px+=(ax-px)*.17;py+=(ay-py)*.17;
-    preview.style.transform=transform(px,py)+' rotate(-4deg)';
-    frame=Math.abs(rx-tx)+Math.abs(ry-ty)+Math.abs(px-ax)+Math.abs(py-ay)>.4?requestAnimationFrame(follow):null;
-  }
-  document.addEventListener('pointermove',e=>{
-    document.body.classList.add('custom');
-    x=e.clientX;y=e.clientY;
-    over=e.target.closest('a,button,select');
-    if(over?.classList.contains('row'))over=null;
-    dot.style.display=ring.style.display=dialog.open?'none':'block';
-    dot.style.transform=transform(x,y);
-    if(!frame)follow();
-  });
-  document.documentElement.onpointerleave=()=>{dot.style.display=ring.style.display='none';preview.hidden=true};
-}
 let toastTimer;
 $('#copy').onclick=async()=>{
   const toast=$('#toast');

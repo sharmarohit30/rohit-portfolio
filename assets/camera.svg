@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="#efe6d0" stroke="#111" stroke-width="2" stroke-linejoin="round">
+<defs>
+ <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#666" stroke-width="1"/></pattern>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#aaa" stroke="none"/></pattern>
+ <path id="tick" d="M135 60v5" stroke="#efe6d0" stroke-width="1.4"/>
+ <g id="arc"><use href="#tick"/><use href="#tick" transform="rotate(10 135 113)"/><use href="#tick" transform="rotate(20 135 113)"/><use href="#tick" transform="rotate(30 135 113)"/><use href="#tick" transform="rotate(40 135 113)"/><use href="#tick" transform="rotate(50 135 113)"/></g>
+</defs>
+<g transform="rotate(-12 120 100)">
+<rect x="39" y="39" width="34" height="18" rx="3"/><rect x="39" y="42" width="34" height="11" fill="url(#ribs)"/>
+<rect x="176" y="41" width="24" height="20" rx="3"/>
+<rect x="15" y="52" width="210" height="110" rx="10"/>
+<path d="M15 79H225V151H15Z" fill="#141414"/><path d="M15 79H225V151H15Z" fill="url(#dots)"/>
+<rect x="27" y="59" width="39" height="12" rx="2" fill="#222"/><rect x="32" y="62" width="17" height="6" fill="#bbb"/>
+<path d="M85 61L107 29H155L175 61" /><path d="M104 52l10-16h34l8 16" fill="url(#ribs)"/>
+<circle cx="56" cy="97" r="7" fill="#d91b1b"/><circle cx="201" cy="69" r="5" fill="#333"/>
+<circle cx="135" cy="113" r="60"/><circle cx="135" cy="113" r="56" fill="#121212"/>
+<use href="#arc"/><use href="#arc" transform="rotate(60 135 113)"/><use href="#arc" transform="rotate(120 135 113)"/><use href="#arc" transform="rotate(180 135 113)"/><use href="#arc" transform="rotate(240 135 113)"/><use href="#arc" transform="rotate(300 135 113)"/>
+<circle cx="135" cy="113" r="45"/><circle cx="135" cy="113" r="40" fill="#343434"/>
+<path d="M95 113l33-20 36-7m9 17-30-10m-8-20 21 39 8 28m-52 5 3-30 20-32m-35 47 33 4 28-9m-22 28 21-32 3-35" stroke="#aaa" fill="none" stroke-width="1"/>
+<circle cx="135" cy="113" r="23" fill="#101010"/><ellipse cx="126" cy="100" rx="10" ry="5" transform="rotate(-30 126 100)"/><circle cx="146" cy="123" r="4"/>
+</g></svg>

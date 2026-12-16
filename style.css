@@ -52,11 +52,6 @@ h2{font-size:clamp(56px,7.4vw,119px);margin:.18em 0 .55em}
 .group button,select{font-size:13px;border:var(--rule);border-radius:40px;padding:8px 16px}
 select{font-size:11px;background:var(--paper)}
 .group button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.row{display:grid;align-items:center;text-align:left;width:100%;grid-template-columns:8% 52% 32% 8%;padding:32px 0;border-top:var(--rule)}
-.row:last-child{border-bottom:var(--rule)}
-.row:hover{background:var(--stone)}
-.name{font-size:clamp(32px,4vw,64px);letter-spacing:-.04em}
-.arrow{font-size:28px;justify-self:end}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 7%}
 article{padding:26px 0 0;border-top:var(--rule)}
 h3{font-size:38px;letter-spacing:-.035em;margin-bottom:16px}
@@ -89,10 +84,7 @@ html:has(dialog[open]){overflow:hidden}
 #study h3{margin-top:30px;font-size:30px}
 #study .group,#study .actions{margin-top:25px;flex-wrap:wrap}
 #study small{min-height:3em;text-transform:none;letter-spacing:0;font-size:13px}
-#preview,#ring,#dot,#toast{position:fixed;pointer-events:none;z-index:16}
-#preview{width:320px;left:0;top:0;box-shadow:0 14px 34px #18281324}
-#ring,#dot{display:none;top:0;left:0;border-radius:50%;background:var(--rust);width:6px;height:6px;margin:-3px}
-#ring{width:30px;height:30px;margin:-15px;background:none;border:1px solid #ad502b99;transition:scale .25s;transform-origin:center}
+#toast{position:fixed;pointer-events:none;z-index:16}
 #toast{bottom:25px;left:50%;transform:translate(-50%,25px);padding:12px 22px;background:var(--paper);color:var(--ink);opacity:0;transition:.3s;border:var(--rule)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:960px){
@@ -104,16 +96,14 @@ header{height:auto;flex-wrap:wrap;padding:18px 0 13px;gap:18px}nav{position:stat
 .hero,.grid{grid-template-columns:1fr}.hero{padding-top:45px;gap:38px}
 h1{font-size:22vw}.intro p{max-width:36ch}.eyebrow{font-size:10px;gap:9px}.eyebrow span{width:25px}
 figure{width:min(94%,440px)}.heroBottom{margin:0 0 20px;font-size:9px}
-.tools{align-items:start;flex-direction:column}.row{grid-template-columns:1fr auto;gap:10px;padding:22px 0}
-.name{grid-area:1/1/2/3;font-size:9vw}.arrow{grid-area:2/2/4/3}.row .mono{font-size:10px}
+.tools{align-items:start;flex-direction:column}
 .actions{gap:22px}.solid{padding:13px 19px}.base{font-size:10px}
 #email{font-size:7vw}.grid{gap:35px}h2{font-size:13vw}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}}
 button:disabled{animation:pulse .8s infinite alternate}
 @keyframes pulse{to{opacity:.5}}
-@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
-body.custom,body.custom :is(button,a){cursor:none}
-dialog,dialog :is(button,a),select{cursor:auto}
-body.custom dialog :is(button,a){cursor:pointer}
-}
+/* Small line drawings trace themselves as each capability is explored. */
+.sketch{display:block;margin:0 0 22px;width:54px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--rust)}
+article:hover .sketch>*{stroke-dasharray:240;animation:trace .88s ease-out}
+@keyframes trace{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}

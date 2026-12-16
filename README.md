@@ -6,21 +6,39 @@ Open index.html directly, or run `python3 -m http.server 8080` in this folder an
 
 The contact form posts to https://formspree.io/f/xrpklkop. The browser validates the fields and shows delivery status. Without JavaScript the form submits directly to Formspree. Check the destination inbox and Formspree submissions after deployment.
 
-## Publish
+## Reuse the hover preview
 
-From this folder with Git, GitHub CLI and Node.js installed, run the following commands. The GitHub command creates a public repository and pushes the site, including the contact information.
+Load sweep.css after your own base styles and load sweep.js before your initialization script. Use the structure below. Repeat the button inside #rows for each project, changing data-image, the object image and the label. The buttons in this portfolio open case studies. For navigation replace each button with an anchor containing an href.
 
-```sh
-git init -b main
-git add index.html style.css main.js assets README.md .gitignore
-git commit -m "Build Rohit Sharma portfolio"
-gh auth login
-gh repo create sharmarohit30/rohit-portfolio --public --source=. --remote=origin --push
-npx vercel@latest login
-npx vercel@latest --prod
+```html
+<div class="sweep">
+  <div class="sweep-card" aria-hidden="true"><img alt=""></div>
+  <div id="rows">
+    <button class="row" type="button" data-image="assets/camera.svg">
+      <img class="object" src="assets/camera.svg" alt="">
+      <span class="name">Vision Studio</span>
+    </button>
+  </div>
+</div>
+<script src="sweep.js"></script>
+<script>
+  const resetSweep = installSweep(document.querySelector('.sweep'));
+</script>
 ```
 
-Use your personal Hobby scope, create a project in the current directory, choose Other if asked and leave the build command empty. To publish edits, commit and push them and run the last command again, or connect the GitHub repository in Vercel project settings for automatic deployments.
+The preview stays behind the lettering. Keep the card and text in the same stacking context. The difference blend on white creates a cyan complement over red. Call resetSweep() before replacing links. Touch and reduced-motion users see still illustrations.
+
+## Publish
+
+[Live portfolio](https://sharmarohit30.github.io/rohit-portfolio/) · [Source](https://github.com/sharmarohit30/rohit-portfolio)
+
+GitHub Pages publishes the root of main. From a clone of this repository, run:
+
+```sh
+git add index.html style.css main.js sweep.css sweep.js assets README.md
+git commit -m "Update portfolio"
+git push origin main
+```
 
 ## Maintenance and launch checks
 

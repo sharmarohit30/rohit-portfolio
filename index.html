@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="sweep.css?v=2">
+<script defer src="sweep.js?v=2"></script>
+<script defer src="main.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,20 +36,23 @@
 <figcaption class="mono">Fig. 01 <em></em> Jaipur, Rajasthan</figcaption></figure>
 <div class="heroBottom mono"><a href="#work"><span>↓</span> Scroll to explore</a><span>26°54′ N &nbsp; 75°47′ E</span></div>
 </section>
-<section id="work" class="wrap block">
+<section id="work" class="block"><div class="wrap">
 <div class="kicker mono">01 / Portfolio</div>
 <h2>Selected <em>work</em></h2>
 <div class="tools"><div id="filters" class="group" aria-label="Project filters"></div>
 <select aria-label="Sort projects" id="sort"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></div>
-<div id="rows"></div>
+<div class="sweep">
+  <div class="sweep-card" aria-hidden="true"><img alt=""></div>
+  <div id="rows"></div>
+</div></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
 <div class="grid skills">
-<article><h3>Computer vision</h3><p>I train classifiers and test what happens when a busy street or a badly lit photo replaces a clean sample image.</p><small>PyTorch · TorchVision · OpenCV</small></article>
-<article><h3>Data analysis</h3><p>I turn workbooks into queries, rankings and charts that people can check against the original rows.</p><small>Python · pandas · SQL · DuckDB</small></article>
-<article><h3>Web interfaces</h3><p>I design the steps between uploading a file and getting a useful result, including the moments when something goes wrong.</p><small>HTML · CSS · JavaScript · Transformers.js</small></article>
-<article><h3>APIs &amp; testing</h3><p>I connect models to the browser and write tests that follow the same path as someone using the finished tool.</p><small>FastAPI · Playwright · GitHub Actions</small></article>
+<article><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="9"/><path d="M5 20V5H20M44 5H59V20M59 44V59H44M20 59H5V44"/><circle cx="36" cy="28" r="3" fill="currentColor"/></svg><h3>Computer vision</h3><p>I train classifiers and test what happens when a busy street or a badly lit photo replaces a clean sample image.</p><small>PyTorch · TorchVision · OpenCV</small></article>
+<article><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><path d="M5 57H59M10 49V34H18V49ZM28 49V26H36V49ZM46 49V13H54V49ZM7 25L27 14L35 17L54 4"/></svg><h3>Data analysis</h3><p>I turn workbooks into queries, rankings and charts that people can check against the original rows.</p><small>Python · pandas · SQL · DuckDB</small></article>
+<article><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="44" rx="4"/><path d="M4 21H60M11 15H13M17 15H19M24 31L17 37L24 43M40 31L47 37L40 43M34 28L30 46"/></svg><h3>Web interfaces</h3><p>I design the steps between uploading a file and getting a useful result, including the moments when something goes wrong.</p><small>HTML · CSS · JavaScript · Transformers.js</small></article>
+<article><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><circle cx="13" cy="32" r="9"/><circle cx="50" cy="12" r="8"/><circle cx="50" cy="52" r="8"/><path d="M22 32H32V12H42M32 32V52H42M47 52L49 54L54 49"/></svg><h3>APIs &amp; testing</h3><p>I connect models to the browser and write tests that follow the same path as someone using the finished tool.</p><small>FastAPI · Playwright · GitHub Actions</small></article>
 </div></section>
 <section id="about" class="wrap block"><div class="kicker mono">03 / About me</div><h2>Behind the <em>work</em></h2>
 <div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>Working on diamond cutting plans taught me how much the last step matters. A ranking only helps if the planner can see which order a stone fits, change the choice and trust the spreadsheet they take away.</p></div>
@@ -71,6 +76,5 @@
 <div class="base mono"><span>© 2026 Rohit Sharma</span><span>Jaipur · <time></time> IST</span><a href="#top">Back to top ↑</a></div>
 </div></footer>
 <dialog aria-labelledby="title" data-lenis-prevent><div class="drawer"><button id="close" aria-label="Close case study">×</button><div id="study"></div></div></dialog>
-<img id="preview" alt="" hidden>
-<div id="ring"></div><div id="dot"></div><div id="toast" role="status"></div>
+<div id="toast" role="status"></div>
 </body></html>

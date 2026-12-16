@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" stroke="#111" stroke-width="2" stroke-linejoin="round" fill="#f3ead5">
+<g transform="rotate(-10 120 100)">
+<path d="M17 76L62 31H178L223 76 120 187Z"/>
+<path d="M17 76L62 31 66 76 120 187 41 81Z" fill="#777"/>
+<path d="M17 76L66 76 62 31 93 45 66 76 120 187 93 85Z"/>
+<path d="M120 187L174 76H223L193 86Z" fill="#999"/>
+<path d="M120 187L174 76 193 86 156 122Z" fill="#222"/>
+<path d="M120 187L66 76 120 76 174 76 147 85Z" fill="#ccc"/>
+<path d="M93 85L120 76 147 85 120 187Z"/>
+<path d="M93 85L120 76V187Z" fill="#222"/>
+<path d="M66 76L93 45 120 76 147 45 174 76Z" fill="#999"/>
+<path d="M62 31H178L147 45H93Z" fill="#333"/>
+<path d="M147 45L178 31 174 76Z"/>
+<path d="M178 31L223 76H174Z" fill="#bbb"/>
+<path d="M17 76L62 31 41 81 120 187 69 111Z" fill="#222"/>
+<path d="M66 76L93 45 93 85ZM147 45L147 85 120 76ZM174 76L178 31 193 86Z"/>
+<path d="M17 76H223M62 31L120 76 178 31M66 76L120 187 174 76" fill="none"/>
+</g>
+<path d="M172 3Q175 30 196 33Q175 36 172 63Q169 36 148 33Q169 30 172 3ZM45 114Q47 131 62 133Q47 135 45 152Q43 135 28 133Q43 131 45 114Z"/>
+</svg>
