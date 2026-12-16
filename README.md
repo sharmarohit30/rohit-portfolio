@@ -29,3 +29,10 @@ git push origin main
 ## Maintenance and launch checks
 
 Edit projects and notes in main.js. Project content is trusted static HTML, so keep it separate from visitor input. Artwork is in assets. Edit availability and contact details in index.html. Test the filter and sort controls, each drawer with Escape, reduced motion, phone layout and the email copy button over HTTPS. Confirm delivery with a test submission and check the Formspree inbox before sharing the site.
+
+## Homepage photography
+
+- Jaipur by [Sagar Soneji](https://www.pexels.com/photo/palace-of-winds-during-daytime-3581369/)
+- Travel by [Akhter Jan](https://www.pexels.com/photo/person-with-orange-backpack-sitting-on-rock-near-lake-and-mountains-8816891/)
+- Coding by [Mikhail Nilov](https://www.pexels.com/photo/a-person-doing-computer-programming-7988086/)
+- Tech by [Tima Miroshnichenko](https://www.pexels.com/photo/close-up-shot-of-a-chip-6755082/)

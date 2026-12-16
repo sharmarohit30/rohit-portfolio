@@ -87,6 +87,11 @@ $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
 dialog.onclose=()=>lenis?.start();
 
+document.querySelectorAll('.skills [data-project]').forEach(button=>{
+  const project=projects.find(item=>item.art===button.dataset.project);
+  button.onclick=()=>openProject(project);
+});
+
 const rows=$('#rows');
 for(const [index,p] of projects.entries()){
   const row=document.createElement('button');
