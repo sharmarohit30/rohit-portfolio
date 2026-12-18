@@ -33,6 +33,25 @@
     }
   });
 
+  const root = document.documentElement;
+  const switcher = document.querySelector('.brand');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  let dark = root.dataset.theme === 'dark';
+
+  function showTheme() {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeColor.content = dark ? '#101115' : '#f6efdf';
+    switcher.setAttribute('aria-pressed', String(dark));
+    switcher.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+  showTheme();
+  switcher.addEventListener('click', () => {
+    dark = !dark;
+    showTheme();
+    if (c) paint();
+    try { localStorage.setItem('portfolio.theme', root.dataset.theme); } catch {}
+  });
+
   const portrait=document.querySelector('.signal img');
   const canvas=document.querySelector('#rays');
   const c=canvas.getContext('2d');
@@ -55,10 +74,10 @@
   function packet(x,y,angle,opacity,size,word){
     c.save();
     c.translate(x,y);c.rotate(angle);c.globalAlpha=opacity;
-    c.fillStyle='#379bd4';c.fillRect(-size,0,size,1.6);
-    c.fillStyle='#a2e4ff';c.fillRect(-2,-1,3,3);
+    c.fillStyle=dark ? '#ff514b' : '#379bd4';c.fillRect(-size,0,size,1.6);
+    c.fillStyle=dark ? '#ffb0a5' : '#a2e4ff';c.fillRect(-2,-1,3,3);
     if(word){
-      c.fillStyle='#276f96';c.font='11px monospace';
+      c.fillStyle=dark ? '#ff958e' : '#276f96';c.font='11px monospace';
       c.fillText(word,4,-4);
     }
     c.restore();
@@ -78,7 +97,10 @@
       // The drifting strands start together at
       // the source and spread as they move across the page.
       const tint=c.createLinearGradient(0,0,dx,dy);
-      for(const [at,col] of [[0,'#67ccfbd9'],[.12,'#54b7edaa'],[.45,'#64b7e478'],[.84,'#94d3f45e'],[1,'#c2e9ff2a']])tint.addColorStop(at,col);
+      const colors = dark
+        ? ['#ff261fff', '#ff3936bb', '#ff444888', '#ff61635e', '#ff646428']
+        : ['#67ccfbd9', '#54b7edaa', '#64b7e478', '#94d3f45e', '#c2e9ff2a'];
+      [0, .12, .45, .84, 1].forEach((stop, index) => tint.addColorStop(stop, colors[index]));
       const count=w<600?18:28;
       for(let i=0;i<count;i++){
         const lane=(i/(count-1)-.5)*2,phase=i*2.39996;
@@ -106,17 +128,19 @@
           const theta=Math.atan2(nextY-py,nextX-px);
           packet(px,py,theta,alpha*(.62-.46*u),2+4*(1-u));
           if(i%3===0 && u>.1 && u<.94 && reach>180 && (j+i)%2===0){
-            c.fillStyle='rgba(33,101,144,'+(.55*Math.sin((u-.1)*Math.PI/.79)*(1-u*.67))+')';
+            c.fillStyle=(dark ? 'rgba(255,136,127,' : 'rgba(33,101,144,')+(.55*Math.sin((u-.1)*Math.PI/.79)*(1-u*.67))+')';
             c.font='10px monospace';c.fillText(words[(i+j+Math.floor(t/7))%words.length],px+4,py-5);
           }
         }
       }
       function light(cx,cy,r,core,mid){
         const glow=c.createRadialGradient(cx,cy,0,cx,cy,r);
-        glow.addColorStop(0,core);glow.addColorStop(.29,mid);glow.addColorStop(1,'#7fd8ff00');
+        glow.addColorStop(0,core);glow.addColorStop(.29,mid);glow.addColorStop(1,dark ? '#ff130000' : '#7fd8ff00');
         c.fillStyle=glow;c.fillRect(cx-r,cy-r,r*2,r*2);
       }
-      light(0,0,clamp(box.width*.058,14,48),'#f7fdff','#67cbffc4');
+            const radius = clamp(box.width * .058, 14, 48);
+      if (dark) light(0, 0, radius, '#fff3df', '#ff1515fa');
+      else light(0, 0, radius, '#f7fdff', '#67cbffc4');
       c.restore();
     }
     // The long, diverging trails stay attached to the eye in document space.
@@ -133,7 +157,7 @@
       };
       const trail=new Path2D();
       for(let d=start;d<=stop;d+=12)trail.lineTo(...track(d));
-      stroke(trail,'#55afe54d',.9);
+      stroke(trail,dark ? '#ff45465e' : '#55afe54d',.9);
       const speed=132+34*k;
       const spacing=158+k*43;
       for(let d=start+((t*speed+spacing-start%spacing)%spacing);d<stop;d+=spacing){
@@ -141,7 +165,7 @@
         const theta=Math.atan2(nextY-py,nextX-px);
         packet(px,py,theta,.42,12);
         if(k!==1){
-          c.fillStyle='#265b80a0';c.font='10px monospace';
+          c.fillStyle=dark ? '#ff8179b0' : '#265b80a0';c.font='10px monospace';
           c.fillText(words[(Math.floor((t*speed-d)/spacing+.5)+8000)%words.length],px+8,py);
         }
       }

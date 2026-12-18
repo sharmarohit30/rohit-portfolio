@@ -6,22 +6,29 @@
 <title>Rohit Sharma — AI Engineer & Creative Developer in Jaipur</title>
 <meta name="description" content="Computer vision, data tools and web interfaces by Rohit Sharma, an AI engineer and creative developer based in Jaipur, India.">
 <meta name="theme-color" content="#f6efdf">
+<script>
+try {
+  if (localStorage.getItem('portfolio.theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch {}
+</script>
 <link rel="icon" href="assets/iris.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <link rel="stylesheet" href="sweep.css?v=8">
 <script defer src="sweep.js?v=8"></script>
 <script defer src="main.js?v=8"></script>
-<script defer src="signal.js?v=11"></script>
+<script defer src="signal.js?v=12"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-<a href="#top" class="brand" aria-label="Rohit Sharma home"><img src="assets/iris.svg" alt="">Rohit Sharma</a>
+<button type="button" class="brand" aria-label="Rohit Sharma, dark theme" aria-pressed="false" title="Switch to dark theme"><img src="assets/iris.svg" alt="">Rohit Sharma</button>
 <div class="local mono">Jaipur, India<br><time></time> IST</div>
 <nav aria-label="Explore portfolio">
 <details><summary>Projects</summary><div class="menu">
@@ -56,7 +63,7 @@
 <div class="actions"><a class="solid" href="#work">View projects ↓</a><a class="under" href="https://github.com/sharmarohit30">GitHub ↗</a><a class="under" href="#about">About me ↓</a></div>
 </div>
 <figure class="signal">
-<img src="assets/humanoid.webp" width="1254" height="1254" alt="An ivory and beige humanoid projecting pale blue streams of scientific data" fetchpriority="high">
+<img src="assets/humanoid.webp" width="1254" height="1254" alt="An ivory and beige humanoid projecting streams of scientific data" fetchpriority="high">
 </figure>
 <div class="heroBottom mono"><span><i></i> Open to roles &amp; internships</span><button class="mono" id="motion" type="button" hidden>Motion on</button><a href="#craft">Skills &amp; craft ↓</a></div>
 </section>
