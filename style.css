@@ -121,22 +121,14 @@ article:hover .sketch>*{stroke-dasharray:240;animation:trace .88s ease-out}
 }
 #study .under{overflow-wrap:anywhere;max-width:100%}
 
-.collage{width:96%;justify-self:end}
-.prints{position:relative;aspect-ratio:1;isolation:isolate}
-.prints a{position:absolute;display:grid;grid-template-rows:1fr auto;padding:1.4%;background:#fffaf0;
- box-shadow:0 2px 3px #392b1824,0 10px 20px #392b1829;transform:rotate(var(--tilt))}
-.prints a:nth-child(1){width:61%;height:46%;left:1%;top:4%;--tilt:-6deg}
-.prints a:nth-child(2){width:40%;height:58%;right:1%;top:3%;--tilt:6deg}
-.prints a:nth-child(3){width:42%;height:53%;left:5%;bottom:2%;--tilt:4deg}
-.prints a:nth-child(4){width:55%;height:40%;right:2%;bottom:3%;--tilt:-5deg}
-.prints img{width:100%;height:100%;min-height:0;object-fit:cover}
-.prints span{padding:.45em .25em 0;font-size:clamp(9px,.8vw,12px)}
-.prints a:is(:hover,:focus-visible){z-index:2;transform:rotate(0) scale(1.045)}
-@media(prefers-reduced-motion:reduce){
- .prints a:is(:hover,:focus-visible){transform:rotate(var(--tilt))}
-}
-.collage figcaption{margin:20px 4% 0;gap:14px;color:var(--mute);font-size:clamp(9px,.78vw,12px)}
-.collage figcaption span{flex:1;border-top:var(--rule)}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;gap:clamp(4px,.65vw,10px)}
+.prints a{display:block;position:relative;aspect-ratio:1;min-width:0}
+.prints img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+ pointer-events:none;transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .3s}
+.prints a:nth-child(3n+1) img{transform-origin:15% center}
+.prints a:nth-child(3n) img{transform-origin:85% center}
+.prints a:is(:hover,:focus-visible){z-index:2}
+.prints a:is(:hover,:focus-visible) img{transform:scale(1.75);box-shadow:0 0 0 3px var(--paper),0 12px 28px #08191355}
 .heroBottom{grid-column:1/-1;margin:36px 0 22px}
 .heroBottom i{margin-left:4px}
 .skills{gap:0;border:var(--rule)}
@@ -159,7 +151,7 @@ article:hover .sketch>*{stroke-dasharray:240;animation:trace .88s ease-out}
  .hero{gap:26px;padding-top:36px}
  .hero .actions{gap:18px}
  .hero .actions a{font-size:13px}
- .collage{width:min(92%,420px);justify-self:center}
+ 
  .heroBottom{margin:6px 0 20px;font-size:9px}
  .skills article:nth-child(odd){border-right:0}
  .skills article+article{border-top:var(--rule)}
@@ -190,7 +182,7 @@ nav details:nth-last-child(-n+2) .menu{left:auto;right:-18px}
 .menu span{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .skills article:target{background:#ffe1bb;box-shadow:inset 4px 0 var(--rust)}
 .support{min-width:0}
-#photos{width:min(96%,390px);margin:40px auto 0}
+#photos{width:100%;margin:38px auto 0;scroll-margin-top:60px}
 /* Light passes over the portrait and behind the page typography. */
 body{isolation:isolate;overflow-x:clip}
 #rays{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
