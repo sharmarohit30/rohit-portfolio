@@ -48,22 +48,60 @@ try {
 #bot .rs-btn{padding:8px 12px;font-size:13px}
 #bot form{display:flex;gap:8px;margin-top:10px}
 #bot input{border:var(--rule);border-radius:22px;padding:10px 14px;min-width:0;font-size:16px}
-#flow{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;margin:28px 0 16px}
-#flow button{background:var(--tone);color:#16262d;text-align:left;padding:18px 12px;border-radius:16px;position:relative;font-weight:600;transition:transform .2s}
-#flow button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px;transform:translateY(-4px)}
-#flow button:hover{transform:translateY(-4px)}
-#flow button:not(:last-child):after{content:'→';position:absolute;right:-15px;top:44%;color:var(--ink);font-size:14px}
-#flow small{display:block;margin-bottom:22px}
-#blueprint{background:var(--tone);color:#152934;padding:clamp(20px,3vw,44px);border-radius:20px;display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
-#blueprint h3{font:600 clamp(32px,3vw,48px)/1.1 var(--serif);margin:10px 0}
-#blueprint aside{background:#ffffff87;border-radius:14px;padding:20px;align-self:center}
-#blueprint small{font-weight:bold}
-#blueprint aside p{font-size:15px}
-#blueprint a{color:inherit}
 @media(max-width:1150px){header .local{display:none}}
-@media(max-width:940px){header{flex-wrap:wrap;height:auto;padding:15px 0;gap:9px}header nav{order:3;width:100%;justify-content:space-between;margin:0}#flow{grid-template-columns:repeat(3,1fr)}#flow button:nth-child(3):after{display:none}#blueprint{grid-template-columns:1fr}}
-@media(max-width:620px){header>.solid{display:none}#hire{font-size:12px;padding:10px}#flow{grid-template-columns:repeat(2,1fr);gap:10px}#flow button:after{display:none}#flow small{margin-bottom:6px}#flow button{font-size:14px;padding:12px}#askR{bottom:10px;right:10px;padding:8px 13px}body{padding-bottom:64px}.rs-btn{padding:10px 12px}}
-header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architecture{scroll-margin-top:15px}</style>
+@media(max-width:940px){header{flex-wrap:wrap;height:auto;padding:15px 0;gap:9px}header nav{order:3;width:100%;justify-content:space-between;margin:0}}
+@media(max-width:620px){header>.solid{display:none}#hire{font-size:12px;padding:10px}#askR{bottom:10px;right:10px;padding:8px 13px}body{padding-bottom:64px}.rs-btn{padding:10px 12px}}
+header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architecture{scroll-margin-top:15px}#architecture{--edge:color-mix(in srgb,var(--ink) 20%,transparent)}
+#systems button{gap:10px}
+#systems button:before{content:"";width:9px;height:9px;border-radius:50%;background:#3da893}
+#systems button+button:before{background:#ef885a}
+#mapGrid{display:grid;grid-template-columns: minmax(285px,36%) 1fr;gap:clamp(18px,3vw,48px);align-items:start}
+#flow{display:flex;flex-direction:column}
+#flow button{display:flex;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:9px 14px;border:1px solid var(--edge);font-weight:600;transition:background .2s}
+#flow button:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--tone) 20%,var(--paper));border-color:var(--ink)}
+#flow button[aria-pressed=true]:after{content:'↗';margin-left:auto}
+#flow b{background:var(--tone);color:#142c29;border-radius:10px;padding:8px;display:flex;align-items:center;gap:7px;font:12px monospace}
+#flow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.connector{display:flex;gap:14px;margin-left:40px;align-items:center;font:12px/1.3 monospace;color:var(--mute)}
+.connector svg{height:34px!important;width:14px!important}
+#reader{border:1px solid var(--edge);border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--stone) 28%,var(--paper))}
+#blueprint{padding:clamp(16px,2.4vw,36px) clamp(16px,2.4vw,36px) 0}
+#blueprint h3{font:600 clamp(33px,3vw,48px)/1.1 var(--serif);margin:12px 0}
+#blueprint aside{border-left:3px solid var(--rust);padding-left:16px;margin:18px 0}
+#blueprint aside p{font-size:15px;margin:5px 0}
+#reader .rs-row{border-top:var(--rule);padding:16px;margin:0;justify-content:space-between}
+#reader .rs-btn{padding:9px 12px}
+#blueprint .diagram{display:grid;grid-template-columns:1fr 38px 1fr;align-items:center;background-image:radial-gradient(var(--edge) .9px,transparent 1px);background-size:12px 12px;padding:20px 0;margin:15px 0;text-align:center;font-size:14px;font-weight:600}
+.diagram div{padding:14px 6px;background:var(--paper);border:1px solid var(--edge);border-radius:12px}
+.diagram div:last-child{background:var(--tone);color:#132831}
+.diagram small{display:block;margin-bottom:6px}
+.diagram svg{width:100%;stroke:currentColor;fill:none;stroke-width:1.8}
+.diagram ul{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.diagram li{padding:4px 8px;background:#fff7;border-radius:8px}
+#log p{white-space:pre-line}
+#log button{margin:6px 4px 0 0}
+#log{min-height:80px}
+@media(max-width:800px){
+#mapGrid{grid-template-columns:1fr}
+#flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;grid-template-rows:auto 32px auto}
+#flow button{flex-direction:column;font-size:12px;text-align:center;gap:4px;padding:7px 2px;justify-content:center}
+#flow button[aria-pressed=true]:after,.connector span{display:none}
+.connector{margin:0;justify-content:center}
+.connector svg{transform:rotate(-90deg);height:26px!important}
+.connector:nth-child(6){grid-area:2/5}
+.connector:nth-child(6) svg{transform:none}
+#flow>*:nth-child(n+7){grid-row:3}
+#flow>*:nth-child(7){grid-column:5}
+#flow>*:nth-child(8){grid-column:4}
+#flow>*:nth-child(9){grid-column:3}
+#flow>*:nth-child(10){grid-column:2}
+#flow>*:nth-child(11){grid-column:1}
+.connector:nth-child(n+8) svg{transform:rotate(90deg)}
+#reader .rs-row{padding:10px;gap:4px}
+#reader .rs-btn{font-size:12px}
+#blueprint .diagram{grid-template-columns:1fr 24px 1fr;font-size:13px}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -123,9 +161,9 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 <h2>Project <em>architecture</em></h2>
 <p>Choose a project and follow one example from input to result. Select any stage to see what changes and how to check it.</p>
 <div class="rs-row" id="systems"></div>
-<div id="flow" role="group" aria-label="Processing stages"></div>
-<div id="blueprint" aria-live="polite"></div>
-<div class="rs-row"><button class="rs-btn" id="previous">← Previous</button><span class="mono" id="position"></span><button class="rs-btn" id="nextStage">Next →</button></div>
+<div id="mapGrid"><div id="flow" role="group" aria-label="Processing stages"></div>
+<div id="reader"><div id="blueprint" aria-live="polite"></div>
+<div class="rs-row"><button class="rs-btn" id="previous">← Previous</button><span class="mono" id="position"></span><button class="rs-btn" id="nextStage">Next →</button></div></div></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
@@ -261,18 +299,32 @@ const button=(parent,title,action)=>{
  const b=document.createElement('button');b.className='rs-btn';b.textContent=title;b.onclick=action;parent.append(b);return b
 };
 let project=0,index=0;
+const icons=['M3 15v6h18v-6M12 16V3m-6 6 6-6 6 6','M4 4h16v5H4zM4 15h7v5H4zM15 15h5v5h-5zM8 9v6m9-6v6','M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3','M8 5l-6 7 6 7m8-14 6 7-6 7m-2-16-4 18','M3 3h18v16H3zM7 16v-4m5 4V6m5 10V9M8 22h8','M3 12l6 6L21 5'];
+const traces=[
+['Street photo','Classification | Detection | Segmentation','Selected model','Labels | Boxes | Mask','Preview or cutout','Checked result'],
+['192 sales rows','Category + revenue','Group by category','4 category totals','Chart + table + SQL','Electronics leads']
+];
+const explanations=[
+['The original photo stays visible so you can compare it with the edited version.','Choose one of three paths. Classification answers “What is in this photo?”, detection answers “Where is it?” and segmentation answers “Which pixels belong to it?”','Only the selected task needs to load. The browser downloads model weights on first use. The separately trained pet classifier has its own test results.','Each task returns a different kind of prediction. A label describes the image, a box locates an object and a mask follows its outline. The editor uses a mask for background changes.','Imagine a cyclist against a busy street. The mask keeps the rider visible while the editor replaces the street. Partly covered pixels blend the two images at the edges.','The browser tests check a dog photo across three tasks and look for a bus and a person in a street scene. These checks help catch software regressions.'],
+['The sample contains 192 synthetic sales records. For your own data, FastAPI accepts a CSV or the first sheet of an XLSX workbook.','pandas profiles the fields, missing values and duplicates. For this question we need a category for each sale and a numeric revenue amount.','Ask “Which category had the most revenue?” The demo maps this question to a grouped sum without an API key. In AI mode, an OpenAI model can choose tools to answer new questions.','DuckDB adds the sales in each category and sorts the totals from highest to lowest. An equivalent query is SELECT category, SUM(revenue) AS total FROM sales GROUP BY category ORDER BY total DESC.','Electronics leads with 2,047,157, followed by Home at 512,526, Outdoor at 367,438 and Accessories at 157,583. Each bar represents a total across multiple sales.','The four totals add up to 3,084,704. Compare this with the sum over the original records. Check the SQL for extra filters or joins that could skip or duplicate sales.']
+];
+const checks=['Check that the app shows all 192 rows. A precomputed total in an uploaded file could double the answer.','Confirm that revenue is numeric and all rows use the same currency.','A maximum finds one large sale. A grouped sum identifies the category that earned the most overall.','Check that the result contains one row for each of the four categories.','Verify the first bar against the table. Electronics exceeds Home by 1,534,631.','The Chromium walkthrough checks that Electronics ranks first. Try a monthly breakdown to see how the same data changes over time.'];
+stages.forEach((group,p)=>group.forEach((s,i)=>{if(p||i)s[2]=explanations[p][i];if(p)s[3]=checks[i]}));
 function show(p,i){
  project=p;index=i;
  [...q('#systems').children].forEach((el,k)=>el.setAttribute('aria-pressed',p===k));
- q('#flow').replaceChildren();
+ const flow=q('#flow');
+ flow.replaceChildren();
  stages[p].forEach(([label],k)=>{
- const b=button(q('#flow'),label,()=>{show(p,k);q('#flow').children[k].focus({preventScroll:true})});
+ const b=button(flow,label,()=>{show(p,k);flow.children[2*k].focus({preventScroll:true})});
  b.className='';b.style.setProperty('--tone',colors[k]);b.setAttribute('aria-pressed',k===i);
- b.insertAdjacentHTML('afterbegin','<small>0'+(k+1)+'</small>')
+ b.insertAdjacentHTML('afterbegin','<b>0'+(k+1)+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg></b>');
+ if(k<5)flow.insertAdjacentHTML('beforeend','<div class="connector"><svg aria-hidden="true" viewBox="0 0 14 34"><path d="M7 0V31M1 24L7 31L13 24"/></svg><span>'+traces[p][k]+'</span></div>');
  });
  const [name,io,body,check]=stages[p][i],box=q('#blueprint');
+ const from=i?traces[p][i-1]:p?'Sample sales':'Photo file', to=traces[p][i];
  box.style.setProperty('--tone',colors[i]);
- box.innerHTML='<div><small>'+io+'</small><h3>'+name+'</h3><p>'+body+'</p><a href="'+projects[p].links[1][1]+'">Source code ↗</a></div><aside><small>How to check it</small><p>'+check+'</p></aside>';
+ box.innerHTML='<small>'+projects[p].name+' / 0'+(i+1)+'</small><h3>'+name+'</h3><div class="diagram"><div><small>Input</small>'+from+'</div><svg aria-hidden="true" viewBox="0 0 38 22"><path d="M2 11H35M27 4L35 11L27 18"/></svg><div><small>Output</small><ul>'+to.split(' | ').map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div><p>'+body+'</p><aside><small>How to check it</small><p>'+check+'</p></aside><p><a href="'+projects[p].links[1][1]+'">Source code ↗</a></p>';
  q('#position').textContent=(i+1)+' / 6';
  q('#previous').disabled=i===0;q('#previous').style.opacity=i?1:.4;
  q('#nextStage').textContent=i===5?'Restart ↺':'Next →';
@@ -300,56 +352,94 @@ const log=q('#log'),input=q('#bot input');
 function say(t,mine=false){
  const el=document.createElement('p');el.textContent=t;if(mine)el.className='mine';log.append(el);return el
 }
-let topic=null;
-function answer(raw){
- let s=raw.trim().toLowerCase();if(!s)return;
- // Nearest example by cosine similarity over character trigrams.
- const grams=t=>new Set(Array.from({length:t.length-2},(_,i)=>t.slice(i,i+3)));
- const tokens=grams(s);
- let best=.49, intent='';
- for(const [key,examples] of Object.entries({
- 'about rohit':['introduce yourself','tell me about yourself','who are you','tell me about him','rohit kaun hai'],
- education:['what is his academic background','what degree is he pursuing','where did he study','qualification','padhai'],
- projects:['what has he built','show me his work','what have you made','what are your projects','portfolio projects'],
- contact:['get in touch','how can i reach him','email address','sampark'],
- skills:['what can he do','technical expertise','programming languages','what does he know','tools he uses'],
- available:['is he looking for work','open to opportunities','can we hire him'],
- resume:['download cv','download resume','resumé','resume'],
- 'vision studio':['vision studio','computer vision project','photo editor'],
- 'data analyst':['data analysis tool','data analyst ai agent','spreadsheet app']
- })){
- for(const sample of examples){
- const g=grams(sample);
- const score=[...tokens].filter(t=>g.has(t)).length/Math.sqrt(tokens.size*g.size);
- if(score>best){best=score;intent=key}
- }}
- if(intent && !/vision|agent|analyst|sql|github|architect|contact|resume|skills/.test(s))s=intent;
-
- say(raw,true);input.value='';
- const hi=/[ऀ-ॿ]|\b(kya|kaise|batao|kaun|hai|kiya|kahan)\b/.test(s);
- const lang=(a,b)=>hi?b:a;
- const link=(el,title,url)=>{const a=document.createElement('a');a.href=url;a.textContent=title;el.append(document.createElement('br'),a)};
- const v=/vision|segmen|classifi|detect|image|photo|background remov|विज़?न|फोटो/.test(s),a=/analyst|agent|sql|duckdb|sales|spreadsheet|csv|excel|डेटा/.test(s);
- if(v||a)topic=v&&a?null:v?0:1;
- const p=projects[topic];
- if(/resume|résumé|\bcv\b|रेज|रिज|बायोडाटा/.test(s)){
- const el=say(lang('Here is Rohit’s one-page résumé.','रोहित का एक पेज का रेज़्यूमे यहाँ है।'));el.append(document.createElement('br'),q('#publicCV').cloneNode(true));el.lastChild.removeAttribute('id')
- }else if(/contact|mail|संपर्क|ईमेल|reach/.test(s))link(say(lang('Email Rohit directly.','रोहित को ईमेल करें।')),email,'mailto:'+email)
- else if(/github|git hub|गिट|source code/.test(s))link(say('GitHub'),v||a?p?.name||'Rohit Sharma':'Rohit Sharma',(v||a)&&p?p.links[1][1]:github)
- else if(/available|availability|intern|hiring|hire|job|नौकरी|इंटर्न/.test(s))link(say(lang('Rohit is open to AI engineering roles and internships. Ask him directly about start dates.','रोहित AI इंजीनियरिंग की नौकरी और इंटर्नशिप के लिए उपलब्ध हैं। शुरुआत की तारीख ईमेल से पूछें।')),email,'mailto:'+email)
- else if(/education|degree|college|university|study|graduat|qualification|पढ़|कॉलेज|कहाँ|where|jaipur|location|who is rohit|about rohit|कौन|kaun/.test(s))say(lang('Rohit Sharma is a final-year B.Tech CSE (AI & ML) student at JECRC University in Jaipur, graduating in 2027 (expected).','रोहित शर्मा जयपुर की JECRC University में B.Tech CSE (AI & ML) के अंतिम वर्ष में हैं। डिग्री 2027 में पूरी होने की उम्मीद है।'))
- else if(/skill|stack|technolog|python|स्किल/.test(s)&&!(v||a))say(q('#recruiter h3 + p').textContent)
- else if(/architect|pipeline|workflow|आर्कि|steps/.test(s)||(!v&&!a&&/projects|प्रोजेक्ट|portfolio/.test(s))){
- const el=say(lang('Explore the six stages of each project.','हर प्रोजेक्ट के छह चरण यहाँ देखें।'));
- projects.forEach((item,k)=>{if(!(v||a)||k===topic){el.append(document.createElement('br'));button(el,item.name+' →',()=>visit(k))}})
- }else if(p&&(v||a||/how|work|demo|model|test|key|it\b|kaise|कैसे/.test(s))){
- const k=/test|verify|audit/.test(s)?5:/sql|duckdb|infer/.test(s)?3:/mask|background|chart/.test(s)?4:/model|key/.test(s)?2:0;
- const el=say(/demo|try|start/.test(s)?p.steps:/key/.test(s)?p.faq[1]:k?stages[topic][k][2]:hi?(topic?'यह ऐप स्प्रेडशीट के सवालों का जवाब SQL, टेबल और चार्ट के साथ दिखाता है।':'Vision Studio ब्राउज़र में फोटो पहचानने, ऑब्जेक्ट खोजने और बैकग्राउंड बदलने में मदद करता है।'):p.process);
- link(el,...p.links[0]);el.append(document.createElement('br'));const selected=topic;button(el,'Explore architecture →',()=>visit(selected,k))
- }else say(lang('I only know Rohit’s portfolio. Try “Vision Studio”, “skills”, “education” or “contact”.','मैं सिर्फ़ रोहित के पोर्टफोलियो से जवाब देता हूँ। प्रोजेक्ट, पढ़ाई या संपर्क के बारे में पूछें।'));
- log.scrollTop=log.scrollHeight
+let topic=null,step=-1;
+const clean=t=>t.toLowerCase().normalize('NFC').replace(/résumé|resumé|rezume/g,'resume').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();
+const vocabulary='portfolio project projects github contact resume internship education skills experience architecture vision studio detection segmentation classification analyst accuracy python'.split(' ');
+function fix(w){
+ if(w.length<5||!/^[a-z]+$/.test(w))return w;
+ if(vocabulary.includes(w))return w;
+ return vocabulary.find(x=>{
+ if(Math.abs(w.length-x.length)>1)return false;
+ let i=0;while(i<w.length&&w[i]===x[i])i++;
+ if(i===x.length&&i===w.length)return true;
+ return w.slice(i+1)===x.slice(i)||w.slice(i)===x.slice(i+1)||w.slice(i+1)===x.slice(i+1)||(w[i]===x[i+1]&&w[i+1]===x[i]&&w.slice(i+2)===x.slice(i+2))
+ })||w
 }
-for(const t of ['Projects','Skills','Résumé','Contact'])button(q('#prompts'),t,()=>answer(t));
+function answer(raw){
+ if(!raw.trim())return;
+ say(raw,true);input.value='';
+ const s=clean(raw).split(' ').map(fix).join(' ');
+ const has=re=>re.test(s),hi=has(/[ऀ-ॿ]|\b(kya|kaise|batao|btao|kaun|kon|hai|hain|kiya|kahan|kaha|banaya|banaye|kaunse|uske|iske|karta|aur|bata)\b/);
+ const L=(a,b)=>hi?b:a;
+ const v=has(/vision|segmen|classifi|detect|image|photo|background remov|mask|pet breed|विज़?न|फोटो/),a=has(/data science project|data project|analyst|agent|sql|duckdb|sales|spreadsheet|csv|excel|xlsx|data analys|revenue|डेटा/);
+ if(!v&&!a&&has(/^(github|git hub|project architecture|projects|all projects|his github|rohit s github|github profile|about rohit|skills|education|contact|resume)$|rohit.*github|his github|all projects|both projects/)){topic=null;step=-1}
+ const both=v&&a||has(/both|compare|difference between the projects|दोनों|dono/);
+ if(v||a||both){const next=both?null:v?0:1;if(topic!==next)step=-1;topic=next}
+ if(has(/other project|दूसरा|dusra/) && topic!==null){topic=1-topic;step=-1}
+ const out=[],links=[],actions=[];
+ const add=t=>out.push(t),link=(name,url)=>links.push([name,url]);
+ const about=L('Rohit Sharma is a final-year B.Tech CSE (AI & ML) student at JECRC University, Jaipur. He expects to graduate in 2027 and is looking for his first AI engineering role.','रोहित शर्मा जयपुर की JECRC University में B.Tech CSE (AI & ML) के अंतिम वर्ष में हैं। उनकी पढ़ाई 2027 में पूरी होने की उम्मीद है। वे AI इंजीनियरिंग में पहला अवसर तलाश रहे हैं।');
+ const skills=L('Rohit uses Python and PyTorch for models, pandas and DuckDB for analysis, SQL for queries, FastAPI for APIs, and JavaScript and Playwright for interfaces and testing.','रोहित मॉडल के लिए Python और PyTorch, डेटा के लिए pandas, DuckDB और SQL, API के लिए FastAPI और वेब इंटरफ़ेस की जाँच के लिए Playwright इस्तेमाल करते हैं।');
+ const summary=[L('Vision Studio identifies objects in photos, isolates subjects and lets you edit backgrounds.','Vision Studio फोटो में ऑब्जेक्ट पहचानता है और सब्जेक्ट को अलग करके बैकग्राउंड बदलने देता है।'),L('Data Analyst AI Agent turns spreadsheet questions into results you can verify with SQL, charts and tables.','Data Analyst AI Agent स्प्रेडशीट के सवालों के जवाब टेबल, चार्ट और SQL के साथ दिखाता है।')];
+ const explore=(k,i=0)=>actions.push([projects[k].name+' · '+(i+1)+'/6 →',()=>visit(k,i)]);
+ const list=()=>{add(summary.join('\n\n'));explore(0);explore(1)};
+ const mail=()=>link(email,'mailto:'+email);
+ const cv=has(/resume|\bcv\b|रेज|रिज|बायोडाटा/);
+ if(cv)add(L('Download Rohit’s one-page résumé below.','रोहित का रेज़्यूमे नीचे डाउनलोड करें।'));
+ if(has(/contact|mail|connect|reach him|reach rohit|get in touch|संपर्क|ईमेल|sampark|baat kar/)){add(L('You can reach Rohit by email.','रोहित को ईमेल कर सकते हैं।'));mail()}
+ if(has(/phone|his number|your number|contact number|number of years|whatsapp|mobile number|salary|stipend|linkedin|age of|how old|cgpa|marks|notice period|immediate|relocat|start date|when can|फोन|सैलरी|जॉइन/)){add(L('That detail isn’t published here. Rohit can confirm it directly.','यह जानकारी पोर्टफोलियो पर सार्वजनिक नहीं है। रोहित से ईमेल पर पूछ सकते हैं।'));mail()}
+ if(has(/github|git hub|गिट|source code|repo\b|repository/)){add(topic===null?'GitHub · @sharmarohit30':projects[topic].name+' · Source code');link(topic===null?'Rohit on GitHub':projects[topic].name+' on GitHub',topic===null?github:projects[topic].links[1][1])}
+ if(has(/available|availability|intern|hire|hiring|job|opportunit|looking for|career|नौकरी|इंटर्न|काम चाहिए/)&&!has(/why|क्यों|kyu/)){add(L('Rohit is open to AI engineering internships and entry-level roles. Send a role description and preferred start date.','रोहित AI इंजीनियरिंग की इंटर्नशिप और एंट्री-लेवल जॉब के लिए उपलब्ध हैं। रोल और तारीख ईमेल पर भेजें।'));mail()}
+ if(has(/strength|why hire|why should|why would|good fit|stand out|experience|work history|achievement|क्यों|kyu hire|अनुभव/))add(L('Rohit’s strongest evidence is his project work. He connects models to usable interfaces, tests browser workflows with Playwright and makes results inspectable through masks and SQL. He is seeking his first AI engineering role.','रोहित ने AI मॉडल को वेब ऐप से जोड़ा है और Playwright से टेस्ट किए हैं। उनके प्रोजेक्ट में मास्क और SQL देखकर रिज़ल्ट जाँचे जा सकते हैं। वे पहला AI इंजीनियरिंग रोल तलाश रहे हैं।'));
+ if(has(/hobb|interest|passion|currently learning|working on|curious|शौक|रुचि/))add(L('Rohit is exploring why detectors miss small objects, how much inference can run in a browser and how to spot misleading charts.','रोहित छोटे ऑब्जेक्ट की पहचान, ब्राउज़र में मॉडल चलाने और भ्रामक चार्ट पहचानने पर काम सीख रहे हैं।'));
+ if(has(/his name|your name|rohit sharma$|^rohit$|नाम|naam|who s rohit|tell me about him|bio\b|padhai|padhta|education|degree|college|university|study|studies|studying|graduat|qualification|पढ़|कॉलेज|कहाँ|kahan|kaha se|where is|where does|based|location|city|jaipur|who is|about rohit|about him|introduce|yourself|background of rohit|his background|रोहित कौन|कौन है|kaun hai|kon hai|baare|bare mein|परिचय|profile summary/)&&!v&&!a)add(about);
+ const stack=has(/skill|expertise|proficien|speciali|stack|technolog|tools|languages|framework|स्किल|तकनीक|tech used/);
+ if(stack||has(/\bpython\b|pytorch|javascript|fastapi|playwright|coding|programming|what can he do|kya aata|क्या आता/)){
+ if(topic!==null&&(v||a||has(/it\b|used|isme|इसमें|project/)))add(Object.entries(projects[topic].tags).map(([n,t])=>n+' — '+t).join('\n'));
+ else add(skills)
+ }
+ const architecture=has(/architect|pipeline|workflow|आर्कि|steps|diagram|flowchart|फ्लो/);
+ const demo=has(/demo|try it|launch|live link|run it|setup|install|डेमो|चलाऊ/);
+ const results=has(/accura|score|performance|benchmark|metrics|सटीक|एक्युरेसी/);
+ if(results&&topic!==1){topic=0;
+ add(L('The separate pet breed classifier scored 89.86% top-1 on 3,669 Oxford-IIIT Pet test images. This result applies only to that checkpoint. The browser editor, detector and segmentation model have no overall accuracy figure here.','अलग पेट ब्रीड क्लासिफायर ने Oxford-IIIT Pet की 3,669 टेस्ट तस्वीरों पर 89.86% top-1 स्कोर पाया। यह पूरे Vision Studio या सेगमेंटेशन की एक्यूरेसी नहीं है।'));link(...projects[0].links[2])
+ }else if(results)add('The demo checks that Electronics ranks first. There is no published accuracy score for arbitrary questions.');
+ if(has(/api key|free|cost|paid|price|privacy|private|stored|upload limit|file size|limit|format|कीमत|फ्री/)){
+ if(topic!==1)add(L('Vision Studio’s public editor runs pretrained models in the browser. The first use downloads weights.','Vision Studio का लाइव एडिटर ब्राउज़र में चलता है। पहली बार मॉडल डाउनलोड होता है।'));
+ if(topic!==0)add(L('Data Analyst demo mode needs no key. AI mode requires an OpenAI API key. The local app stores data in its data folder. CSV and first-sheet XLSX uploads support up to 25 MB, 250,000 rows and 100 columns.','Data Analyst का डेमो बिना API key चलता है। AI मोड में OpenAI key चाहिए। CSV और XLSX की पहली शीट की सीमा 25 MB, 2,50,000 पंक्तियाँ और 100 कॉलम है।'))
+ }
+ if(demo)projects.forEach((p,k)=>{if(topic===null||topic===k){add(p.steps);link(...p.links[0])}});
+ if(architecture){if(topic===null){projects.forEach((p,k)=>{add(p.name+'\n'+stages[k].map(t=>t[0]).join(' → '));explore(k)})}else{add(stages[topic].map(x=>x[0]).join(' → '));explore(topic)}}
+ const general=has(/project|project list|built|builds|portfolio|show.*work|his work|made|प्रोजेक्ट|प्रोजैक्ट|बनाए|banaye|banaya|kya karta|क्या करता/);
+ if(!out.length&&!links.length&&has(/train|fine tun|dataset|डेटासेट/)&&topic!==1){
+ add(L('Rohit fine-tuned a PyTorch classifier for pet breeds using Oxford-IIIT Pet. The browser editor uses pretrained models. A separate test report covers only the breed classifier.','रोहित ने Oxford-IIIT Pet पर PyTorch मॉडल को पेट ब्रीड पहचानने के लिए फाइन-ट्यून किया। ब्राउज़र एडिटर में प्रीट्रेंड मॉडल चलते हैं।'));link(...projects[0].links[2])
+ }
+ if(!out.length&&!links.length&&has(/कितने प्रोजेक्ट|how many projects|kitne project|what did he build|what have you built|show projects/)){topic=null;add(L('The portfolio features two projects.','पोर्टफोलियो में दो प्रोजेक्ट हैं।'));list()}
+ if(!out.length&&!links.length){
+ if(both||(!v&&!a&&general&&!has(/other project|this project|that project|current project/))){topic=null;list()}
+ else if(topic!==null&&(v||a||has(/how does|how is|how can i|how to|explain|detail|more|work|model|test|next|step|kaise|tool|training|problem|goal|challenge|purpose|why|aur|dusra|other project|अगला|bata|aur|इस|और|कैसे|अगला|समझा/))){
+ const p=projects[topic];
+ const num=s.match(/(?:step|stage|चरण) ([1-6])/);
+ let i=num?Number(num[1])-1:has(/next|अगला/)?(step+1)%6:has(/test|verify|audit|check/)?5:has(/chart|mask|background|edit|output/)?4:has(/sql|duckdb|infer|revenue/)?3:has(/model|slow|first run/)?2:has(/detect|segmen|classifi|profile data/)?1:has(/upload|import/)?0:-1;
+ if(i>=0){step=i;const t=stages[topic][i];add(t[0]+' · '+t[2]+'\n\n'+t[3]);explore(topic,i)}
+ else if(has(/how does|how it works|कैसे|kaise/)){step=0;add(stages[topic].map(t=>t[0]).join(' → ')+'\n\n'+projects[topic].process);explore(topic)}else{step=0;add(summary[topic]+'\n\n'+(has(/more|detail|problem|goal|challenge|purpose|why|aur|और/)?p.problem+' '+p.process:hi?stages[topic].map(t=>t[0]).join(' → '):p.process));explore(topic)}
+ link(...p.links[0])
+ }else if(has(/^(hi|hey|hello|hii+|namaste|नमस्ते|हाय|help|rohit|who are you|what can you do|how are you)\b|नमस्ते|हाय/))add(L('Hi! I’m rohit.ai, Rohit’s portfolio guide. I can explain his projects, show test results or help you reach him.','नमस्ते! मैं rohit.ai हूँ। मुझसे रोहित के प्रोजेक्ट, पढ़ाई, स्किल्स या संपर्क के बारे में पूछें।'));
+ else if(has(/thank|धन्यवाद/))add(L('You’re welcome!','खुशी हुई मदद करके!'));
+ else if(has(/about|tell me|summary|overview|intro|describe him|batao|बताओ|जानकारी/)&&has(/rohit|him|yourself|रोहित|profile/)){add(about);add(skills)}
+ else if(has(/hello|namaste|hey|hello there|^hi$|^hii|^help|^how can you help/))add(about)
+ else {add(L('I couldn’t match that to a published detail. Pick a topic or email Rohit for a specific answer.','इस सवाल की जानकारी नहीं मिली। नीचे कोई विषय चुनें या रोहित को ईमेल करें।'));mail()}
+ }
+ const el=say(out.join('\n\n'));
+ for(const [title,url] of new Map(links)){const x=document.createElement('a');x.href=url;x.textContent=title;el.append(document.createElement('br'),x)}
+ if(cv){const x=q('#publicCV').cloneNode(true);x.removeAttribute('id');el.append(document.createElement('br'),x)}
+ if(actions.length)el.append(document.createElement('br'));
+ actions.forEach(([label,fn])=>button(el,label,fn));
+ prompts(topic===null?['Vision Studio','Data Analyst','Skills','Résumé']:['Next step','Tech used',topic?'API key':'Accuracy','Projects']);
+ log.scrollTop=log.scrollHeight;
+}
+function prompts(items){q('#prompts').replaceChildren();items.forEach(t=>button(q('#prompts'),t,()=>answer(t)))}
+prompts(['Projects','Skills','Résumé','Contact']);
 q('#bot form').onsubmit=e=>{e.preventDefault();answer(input.value);input.focus()};
 });
 </script>
