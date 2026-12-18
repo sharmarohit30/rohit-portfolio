@@ -1,34 +1,19 @@
-# Rohit Sharma • Portfolio
+# Rohit Sharma
 
-Open index.html directly, or run `python3 -m http.server 8080` in this folder and visit http://localhost:8080. No compilation is needed. Google Fonts, GSAP and Lenis load over the internet. The site uses native scrolling and system fonts when those resources are unavailable.
+[Portfolio](https://sharmarohit30.github.io/rohit-portfolio/) · [Project walkthroughs](https://sharmarohit30.github.io/rohit-portfolio/#architecture)
 
-## Contact
+My portfolio includes two project walkthroughs, a downloadable résumé and a local Q&A guide. GitHub Pages serves the root of `main`.
 
-The contact form posts to https://formspree.io/f/xrpklkop. The browser validates the fields and shows delivery status. Without JavaScript the form submits directly to Formspree. Check the destination inbox and Formspree submissions after deployment.
+## Run locally
 
-## Project gallery and Help Centre
+Run `python3 -m http.server 8080` in the project root and open [localhost:8080](http://localhost:8080). No build step is required.
 
-Edit the projects array in main.js to manage public links, artwork, summaries, setup steps and FAQs. The same links are displayed in the project case study and Help Centre. Use only trusted content in the array.
+## Editing the site
 
-The Help Centre lets each visitor save additional HTTPS bookmarks per project in local browser storage. These links appear in that browser’s case study and can be removed in the Help Centre. They are never published to other visitors or sent to Formspree.
-
-sweep.js handles pointer motion. sweep.css controls zoom, the brief red entrance and the project summary. Click, tap or use Enter to open the case study. Escape dismisses it.
-
-## Publish
-
-[Live portfolio](https://sharmarohit30.github.io/rohit-portfolio/) · [Source](https://github.com/sharmarohit30/rohit-portfolio)
-
-GitHub Pages publishes the root of main. From a clone of this repository, run:
-
-```sh
-git add index.html style.css main.js sweep.css sweep.js assets README.md
-git commit -m "Update portfolio"
-git push origin main
-```
-
-## Maintenance and launch checks
-
-Edit projects and notes in main.js. Project content is trusted static HTML, so keep it separate from visitor input. Artwork is in assets. Edit availability and contact details in index.html. Test the filter and sort controls, each drawer with Escape, reduced motion, phone layout and the email copy button over HTTPS. Confirm delivery with a test submission and check the Formspree inbox before sharing the site.
+- `index.html` contains the page, project diagrams, public résumé and answers for rohit.ai.
+- `main.js` contains the project links, case studies, Help Centre and Formspree contact form. Keep visitor input separate from the trusted project markup.
+- `style.css`, `signal.js` and the sweep files control the layout, themes and pointer effects.
+- Help Centre bookmarks stay in the visitor’s browser.
 
 ## Homepage photography
 
