@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rohit Sharma — AI Engineer & Creative Developer in Jaipur</title>
-<meta name="description" content="Computer vision, data tools and web interfaces by Rohit Sharma, an AI engineer and creative developer based in Jaipur, India.">
+<title>Rohit Sharma — Computer Vision and Data Analysis</title>
+<meta name="description" content="Computer vision, data tools and web interfaces by Rohit Sharma, a computer science student at JECRC University in Jaipur.">
 <meta name="theme-color" content="#f6efdf">
 <script>
 try {
@@ -29,7 +29,7 @@ try {
 #hire,#askR,.rs-btn:hover,.rs-btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #hire{white-space:nowrap;font-size:13px}
 #askR{position:fixed;bottom:20px;right:20px;z-index:40;box-shadow:0 6px 32px #0003;gap:9px;border:1px solid var(--paper)}
-#askR:before{content:"✦";color:#ec9462;font-size:21px}
+
 .rs-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}
 .rs-btn{font-size:14px}
 .rs-panel{padding:clamp(20px,4vw,48px);overflow:auto;overscroll-behavior:contain}
@@ -204,9 +204,9 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 <main id="main">
 <section class="hero wrap">
 <div class="intro">
-<div class="eyebrow mono"><span></span>AI Engineer &amp; Creative Developer</div>
+<div class="eyebrow mono"><span></span>Computer vision &amp; data analysis</div>
 <h1><span>Rohit</span> <span><em>Sharma</em><b>.</b></span></h1>
-<p>I build computer vision tools that edit photos and data apps that turn spreadsheet questions into charts you can verify.</p>
+<p>I’m a final-year AI &amp; ML student in Jaipur. I built a photo editor and a tool for asking questions about spreadsheets.</p>
 <div class="actions"><a class="solid" href="#work">View projects ↓</a><a class="under" href="https://github.com/sharmarohit30">GitHub ↗</a><a class="under" href="#about">About me ↓</a></div>
 </div>
 <figure class="signal">
@@ -280,7 +280,7 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 </article>
 </div></section>
 <section id="about" class="wrap block"><div class="kicker mono">03 / About me</div><h2>Behind the <em>work</em></h2>
-<div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>I like building tools that let people inspect what a model did. In Vision Studio, you can see the outline of a detected object. In my data app, you can read the SQL behind a chart.</p></div>
+<div class="grid"><div><p>I study computer science at JECRC University. I spend most of my project time working with images and data in Python.</p><p>When I test a photo cutout, I look for the details it missed, like the gaps between bicycle spokes. When I check a chart, I want to see the query that produced it. Both projects let you do the same.</p></div>
 <div class="sandbox"><div id="tabs" class="group"></div><p id="answer" aria-live="polite"></p></div></div></section>
 <section id="help" class="wrap block">
 <div class="kicker mono">04 / Project resources</div>
@@ -352,8 +352,8 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 </dialog>
 <button id="askR" aria-haspopup="dialog">rohit.ai</button>
 <dialog class="rs-panel" id="bot" data-lenis-prevent aria-label="rohit.ai">
-<div><button class="rs-close" aria-label="Close assistant">×</button><strong>✦ rohit.ai</strong><br><small>Local portfolio assistant</small></div>
-<div id="log" role="log" aria-live="polite"><p>Hi! Ask me about Rohit’s projects, skills, education or availability. I use only the information in this portfolio. Hindi and English are welcome.</p></div>
+<div><button class="rs-close" aria-label="Close assistant">×</button><strong>rohit.ai</strong><br><small>Portfolio guide</small></div>
+<div id="log" role="log" aria-live="polite"><p>What would you like to know about Rohit? Try “How does Vision Studio work?” or “Is he available for internships?”</p></div>
 <div class="rs-row" id="prompts"></div>
 <form><input autofocus required maxlength="300" aria-label="Ask about Rohit" placeholder="Ask about Rohit…" autocomplete="off"><button class="solid" aria-label="Send question">↑</button></form>
 </dialog>
@@ -508,7 +508,7 @@ function answer(raw){
  if(has(/phone|his number|your number|contact number|number of years|whatsapp|mobile number|salary|stipend|linkedin|age of|how old|cgpa|marks|notice period|immediate|relocat|start date|when can|फोन|सैलरी|जॉइन/)){add(L('That detail isn’t published here. Rohit can confirm it directly.','यह जानकारी पोर्टफोलियो पर सार्वजनिक नहीं है। रोहित से ईमेल पर पूछ सकते हैं।'));mail()}
  if(has(/github|git hub|गिट|source code|repo\b|repository/)){add(topic===null?'GitHub · @sharmarohit30':projects[topic].name+' · Source code');link(topic===null?'Rohit on GitHub':projects[topic].name+' on GitHub',topic===null?github:projects[topic].links[1][1])}
  if(has(/available|availability|intern|hire|hiring|job|opportunit|looking for|career|नौकरी|इंटर्न|काम चाहिए/)&&!has(/why|क्यों|kyu/)){add(L('Rohit is open to AI engineering internships and entry-level roles. Send a role description and preferred start date.','रोहित AI इंजीनियरिंग की इंटर्नशिप और एंट्री-लेवल जॉब के लिए उपलब्ध हैं। रोल और तारीख ईमेल पर भेजें।'));mail()}
- if(has(/strength|why hire|why should|why would|good fit|stand out|experience|work history|achievement|क्यों|kyu hire|अनुभव/))add(L('Rohit’s strongest evidence is his project work. He connects models to usable interfaces, tests browser workflows with Playwright and makes results inspectable through masks and SQL. He is seeking his first AI engineering role.','रोहित ने AI मॉडल को वेब ऐप से जोड़ा है और Playwright से टेस्ट किए हैं। उनके प्रोजेक्ट में मास्क और SQL देखकर रिज़ल्ट जाँचे जा सकते हैं। वे पहला AI इंजीनियरिंग रोल तलाश रहे हैं।'));
+ if(has(/strength|why hire|why should|why would|good fit|stand out|experience|work history|achievement|क्यों|kyu hire|अनुभव/))add(L('Rohit built a browser photo editor and a spreadsheet analysis app. He uses Playwright to test both, including whether the detector finds people in a street photo and whether the sales demo ranks categories correctly.','रोहित ने AI मॉडल को वेब ऐप से जोड़ा है और Playwright से टेस्ट किए हैं। उनके प्रोजेक्ट में मास्क और SQL देखकर रिज़ल्ट जाँचे जा सकते हैं। वे पहला AI इंजीनियरिंग रोल तलाश रहे हैं।'));
  if(has(/hobb|interest|passion|currently learning|working on|curious|शौक|रुचि/))add(L('Rohit is exploring why detectors miss small objects, how much inference can run in a browser and how to spot misleading charts.','रोहित छोटे ऑब्जेक्ट की पहचान, ब्राउज़र में मॉडल चलाने और भ्रामक चार्ट पहचानने पर काम सीख रहे हैं।'));
  if(has(/his name|your name|rohit sharma$|^rohit$|नाम|naam|who s rohit|tell me about him|bio\b|padhai|padhta|education|degree|college|university|study|studies|studying|graduat|qualification|पढ़|कॉलेज|कहाँ|kahan|kaha se|where is|where does|based|location|city|jaipur|who is|about rohit|about him|introduce|yourself|background of rohit|his background|रोहित कौन|कौन है|kaun hai|kon hai|baare|bare mein|परिचय|profile summary/)&&!v&&!a)add(about);
  const stack=has(/skill|expertise|proficien|speciali|stack|technolog|tools|languages|framework|स्किल|तकनीक|tech used/);
