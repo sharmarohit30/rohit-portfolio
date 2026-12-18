@@ -24,6 +24,46 @@ try {
 <script defer src="sweep.js?v=8"></script>
 <script defer src="main.js?v=8"></script>
 <script defer src="signal.js?v=12"></script>
+<style>
+#hire,.rs-btn,#askR{border-radius:40px;padding:12px 17px;font-weight:600;cursor:pointer;border:var(--rule);display:inline-flex;align-items:center;justify-content:center}
+#hire,#askR,.rs-btn:hover,.rs-btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#hire{white-space:nowrap;font-size:13px}
+#askR{position:fixed;bottom:20px;right:20px;z-index:40;box-shadow:0 6px 32px #0003;gap:9px;border:1px solid var(--paper)}
+#askR:before{content:"✦";color:#ec9462;font-size:21px}
+.rs-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.rs-btn{font-size:14px}
+.rs-panel{padding:clamp(20px,4vw,48px);overflow:auto;overscroll-behavior:contain}
+.rs-panel h2{font:600 clamp(38px,5vw,60px)/1 var(--serif);margin:25px 0 12px;letter-spacing:-.04em}
+.rs-panel p,#blueprint p{font:400 16px/1.65 sans-serif;max-width:68ch;margin:10px 0}
+.rs-panel h3{font:600 18px/1.4 sans-serif;margin-top:24px;border-top:var(--rule);padding-top:18px}
+.rs-panel a:not(.rs-btn),#blueprint a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.rs-close{float:right;font-size:28px;line-height:1;width:40px;height:40px;border:var(--rule);border-radius:50%}
+#bot{inset:auto 16px 16px auto;width:min(430px,calc(100% - 32px));height:min(620px,90dvh);padding:22px;border-radius:25px}
+#bot[open]{display:flex;flex-direction:column}
+#bot::backdrop{background:#08151150}
+#log{flex:1;overflow:auto;margin:16px 0;overscroll-behavior:contain}
+#log p{padding:12px 15px;border-radius:18px 18px 18px 3px;background:var(--stone);margin-right:15px;font-size:15px;overflow-wrap:anywhere}
+#log .mine{background:var(--ink);color:var(--paper);margin:10px 0 10px auto;width:fit-content;border-radius:18px 18px 3px 18px}
+#bot .rs-row{margin:5px 0;gap:5px}
+#bot .rs-btn{padding:8px 12px;font-size:13px}
+#bot form{display:flex;gap:8px;margin-top:10px}
+#bot input{border:var(--rule);border-radius:22px;padding:10px 14px;min-width:0;font-size:16px}
+#flow{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;margin:28px 0 16px}
+#flow button{background:var(--tone);color:#16262d;text-align:left;padding:18px 12px;border-radius:16px;position:relative;font-weight:600;transition:transform .2s}
+#flow button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px;transform:translateY(-4px)}
+#flow button:hover{transform:translateY(-4px)}
+#flow button:not(:last-child):after{content:'→';position:absolute;right:-15px;top:44%;color:var(--ink);font-size:14px}
+#flow small{display:block;margin-bottom:22px}
+#blueprint{background:var(--tone);color:#152934;padding:clamp(20px,3vw,44px);border-radius:20px;display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+#blueprint h3{font:600 clamp(32px,3vw,48px)/1.1 var(--serif);margin:10px 0}
+#blueprint aside{background:#ffffff87;border-radius:14px;padding:20px;align-self:center}
+#blueprint small{font-weight:bold}
+#blueprint aside p{font-size:15px}
+#blueprint a{color:inherit}
+@media(max-width:1150px){header .local{display:none}}
+@media(max-width:940px){header{flex-wrap:wrap;height:auto;padding:15px 0;gap:9px}header nav{order:3;width:100%;justify-content:space-between;margin:0}#flow{grid-template-columns:repeat(3,1fr)}#flow button:nth-child(3):after{display:none}#blueprint{grid-template-columns:1fr}}
+@media(max-width:620px){header>.solid{display:none}#hire{font-size:12px;padding:10px}#flow{grid-template-columns:repeat(2,1fr);gap:10px}#flow button:after{display:none}#flow small{margin-bottom:6px}#flow button{font-size:14px;padding:12px}#askR{bottom:10px;right:10px;padding:8px 13px}body{padding-bottom:64px}.rs-btn{padding:10px 12px}}
+header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architecture{scroll-margin-top:15px}</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +74,7 @@ try {
 <details><summary>Projects</summary><div class="menu">
 <button data-project="vision" aria-haspopup="dialog">Vision Studio <span>Image editing &amp; detection ↗</span></button>
 <button data-project="analyst" aria-haspopup="dialog">Data Analyst AI Agent <span>Spreadsheets, SQL &amp; charts ↗</span></button>
-<a href="#work">Browse both projects ↓</a></div></details>
+<a href="#work">Browse both projects ↓</a><a href="#architecture">Project architecture ↓</a></div></details>
 <details><summary>Skills</summary><div class="menu">
 <a href="#vision-skill">Computer vision <span>PyTorch &amp; OpenCV</span></a>
 <a href="#data-skill">Data analysis <span>Python, SQL &amp; DuckDB</span></a>
@@ -52,6 +92,7 @@ try {
 <a href="#photos">Photo gallery</a>
 <a href="#contact">Ask a question ↗</a></div></details>
 </nav>
+<button id="hire" aria-haspopup="dialog">Recruiter Mode ↗</button>
 <a href="#contact" class="solid">Contact ↗</a>
 </header>
 <main id="main">
@@ -76,6 +117,15 @@ try {
   <div id="rows"></div>
 </div>
 <div class="help-line"><span class="mono">01 / Project index</span><a href="#help">Demos, setup &amp; project links ↗</a></div>
+</section>
+<section class="wrap block" id="architecture">
+<div class="kicker mono">Inside the code / Interactive guide</div>
+<h2>Project <em>architecture</em></h2>
+<p>Choose a project and follow one example from input to result. Select any stage to see what changes and how to check it.</p>
+<div class="rs-row" id="systems"></div>
+<div id="flow" role="group" aria-label="Processing stages"></div>
+<div id="blueprint" aria-live="polite"></div>
+<div class="rs-row"><button class="rs-btn" id="previous">← Previous</button><span class="mono" id="position"></span><button class="rs-btn" id="nextStage">Next →</button></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
@@ -169,4 +219,138 @@ try {
 </div></footer>
 <dialog aria-labelledby="title" data-lenis-prevent><div class="drawer"><button id="close" aria-label="Close case study">×</button><div id="study"></div></div></dialog>
 <div id="toast" role="status"></div>
+<dialog class="rs-panel" id="recruiter" data-lenis-prevent aria-labelledby="rName">
+<button class="rs-close" aria-label="Close recruiter mode">×</button>
+<div class="mono">Recruiter mode / Jaipur, India</div>
+<h2 id="rName">Rohit Sharma</h2>
+<p>Final-year B.Tech student in Computer Science (AI &amp; ML) at JECRC University, Jaipur. Expected graduation in 2027.</p>
+<strong>Open to AI engineering roles and internships</strong>
+<div class="rs-row"><a class="rs-btn" download="Rohit-Sharma.pdf" id="publicCV" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMCA0IDAgUiAvRjEgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDI4MTMgPj4Kc3RyZWFtCkJUIC9GMSAyOCBUZiAuMDYgLjI5IC4yNCByZyA1MCA3ODAgVGQgKFJvaGl0IFNoYXJtYSkgVGogRVQKQlQgL0YwIDEzIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDc0NiBUZCAoQUkgJiBNYWNoaW5lIExlYXJuaW5nICAgLyAgIEphaXB1ciwgSW5kaWEpIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA3MjcgVGQgKHNoYXJtYXJvaGl0anB1ckBnbWFpbC5jb20gICAgfCAgICBnaXRodWIuY29tL3NoYXJtYXJvaGl0MzApIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA3MTAgVGQgKHNoYXJtYXJvaGl0MzAuZ2l0aHViLmlvL3JvaGl0LXBvcnRmb2xpby8pIFRqIEVUCkJUIC9GMSAxNCBUZiAuMDYgLjI5IC4yNCByZyA1MCA2NzcgVGQgKFByb2ZpbGUpIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA2NTcgVGQgKEZpbmFsLXllYXIgY29tcHV0ZXIgc2NpZW5jZSBzdHVkZW50IHNlZWtpbmcgQUkgZW5naW5lZXJpbmcgaW50ZXJuc2hpcHMgYW5kIGVudHJ5LSkgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDY0MCBUZCAobGV2ZWwgcm9sZXMuIEkgYnVpbGQgdG9vbHMgdGhhdCBoZWxwIHBlb3BsZSBpbnNwZWN0IG1vZGVsIHByZWRpY3Rpb25zIGFuZCB0cmFjZSkgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDYyMyBUZCAoZGF0YSBzdW1tYXJpZXMgYmFjayB0byB0aGVpciBzb3VyY2UuKSBUaiBFVApCVCAvRjEgMTQgVGYgLjA2IC4yOSAuMjQgcmcgNTAgNTkwIFRkIChFZHVjYXRpb24pIFRqIEVUCkJUIC9GMSAxMiBUZiAuMDYgLjI5IC4yNCByZyA1MCA1NzAgVGQgKEpFQ1JDIFVuaXZlcnNpdHksIEphaXB1cikgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDU1MiBUZCAoQi5UZWNoIGluIENvbXB1dGVyIFNjaWVuY2UgXChBSSAmIE1MXCkgICB8ICAgMjAyMyAtIDIwMjcgXChleHBlY3RlZFwpKSBUaiBFVApCVCAvRjAgMTEgVGYgLjEyIC4xNSAuMTkgcmcgNTAgNTM1IFRkIChDb3Vyc2V3b3JrIGluY2x1ZGVzIG1hY2hpbmUgbGVhcm5pbmcsIGRhdGEgc3RydWN0dXJlcywgYWxnb3JpdGhtcyBhbmQgZGF0YWJhc2UpIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA1MTggVGQgKHN5c3RlbXMuKSBUaiBFVApCVCAvRjEgMTQgVGYgLjA2IC4yOSAuMjQgcmcgNTAgNDg1IFRkIChTZWxlY3RlZCBwcm9qZWN0cykgVGogRVQKQlQgL0YxIDEyIFRmIC4wNiAuMjkgLjI0IHJnIDUwIDQ2NSBUZCAoVmlzaW9uIFN0dWRpbyAgIC8gICBDb21wdXRlciB2aXNpb24pIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA0NDcgVGQgKEJ1aWx0IGEgYnJvd3NlciBlZGl0b3IgZm9yIGltYWdlIGNsYXNzaWZpY2F0aW9uLCBvYmplY3QgZGV0ZWN0aW9uLCBzZWdtZW50YXRpb24pIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCA0MzAgVGQgKGFuZCBiYWNrZ3JvdW5kIHJlcGxhY2VtZW50LiBJbnRlZ3JhdGVkIHByZXRyYWluZWQgbW9kZWxzIHdpdGggVHJhbnNmb3JtZXJzLmpzIGFuZCkgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDQxMyBUZCAoY2hlY2tlZCB0aGUgdXBsb2FkLXRvLXByZWRpY3Rpb24gd29ya2Zsb3cgdXNpbmcgUGxheXdyaWdodC4pIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCAzOTYgVGQgKEZpbmUtdHVuZWQgYSBzZXBhcmF0ZSBwZXQgYnJlZWQgY2xhc3NpZmllciBpbiBQeVRvcmNoLikgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDM3OSBUZCAoZ2l0aHViLmNvbS9zaGFybWFyb2hpdDMwL3Zpc2lvbi1zdHVkaW8pIFRqIEVUCkJUIC9GMSAxMiBUZiAuMDYgLjI5IC4yNCByZyA1MCAzNTAgVGQgKERhdGEgQW5hbHlzdCBBSSBBZ2VudCAgIC8gICBEYXRhIGVuZ2luZWVyaW5nKSBUaiBFVApCVCAvRjAgMTEgVGYgLjEyIC4xNSAuMTkgcmcgNTAgMzMyIFRkIChCdWlsdCBhIEZhc3RBUEkgYXBwbGljYXRpb24gdG8gZXhwbG9yZSBDU1YgZmlsZXMgYW5kIHNwcmVhZHNoZWV0cy4gVXNlZCBwYW5kYXMgdG8pIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCAzMTUgVGQgKHByb2ZpbGUgY29sdW1ucyBhbmQgRHVja0RCIHRvIHJ1biBxdWVyaWVzIGxvY2FsbHkuIFBhaXJlZCBjaGFydHMgd2l0aCByZXN1bHQpIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCAyOTggVGQgKHRhYmxlcyBhbmQgU1FMIHNvIHVzZXJzIGNhbiB2ZXJpZnkgaG93IHRvdGFscyB3ZXJlIGNhbGN1bGF0ZWQuKSBUaiBFVApCVCAvRjAgMTEgVGYgLjEyIC4xNSAuMTkgcmcgNTAgMjgxIFRkIChBZGRlZCBhIHNhbXBsZSBzYWxlcyB3YWxrdGhyb3VnaCB0aGF0IHdvcmtzIHdpdGhvdXQgYSBtb2RlbCBBUEkga2V5LikgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDI2NCBUZCAoZ2l0aHViLmNvbS9zaGFybWFyb2hpdDMwL2RhdGEtYW5hbHlzdC1haS1hZ2VudCkgVGogRVQKQlQgL0YxIDE0IFRmIC4wNiAuMjkgLjI0IHJnIDUwIDIzMSBUZCAoVGVjaG5pY2FsIHNraWxscykgVGogRVQKQlQgL0YwIDExIFRmIC4xMiAuMTUgLjE5IHJnIDUwIDIxMSBUZCAoUHl0aG9uLCBTUUwsIEphdmFTY3JpcHQsIEhUTUwsIENTUywgRmFzdEFQSSwgcGFuZGFzLCBEdWNrREIsIFBsYXl3cmlnaHQpIFRqIEVUCkJUIC9GMCAxMSBUZiAuMTIgLjE1IC4xOSByZyA1MCAxOTQgVGQgKENvbXB1dGVyIHZpc2lvbiwgUHlUb3JjaCwgVGVuc29yRmxvdywgT3BlbkNWLCBUcmFuc2Zvcm1lcnMuanMsIHByb21wdCBlbmdpbmVlcmluZykgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNTEgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwMzk2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1Jvb3QgMSAwIFIgL1NpemUgNyA+PgpzdGFydHhyZWYKMzI2MAolJUVPRgo=">Download résumé ↓</a><a class="rs-btn" href="https://github.com/sharmarohit30">GitHub ↗</a></div>
+<a href="mailto:sharmarohitjpur@gmail.com">sharmarohitjpur@gmail.com</a>
+<h3>Technical skills</h3><p>Python, SQL, JavaScript, PyTorch, OpenCV, FastAPI, pandas, DuckDB and Playwright</p>
+<div id="rProjects"></div>
+</dialog>
+<button id="askR" aria-haspopup="dialog">rohit.ai</button>
+<dialog class="rs-panel" id="bot" data-lenis-prevent aria-label="rohit.ai">
+<div><button class="rs-close" aria-label="Close assistant">×</button><strong>✦ rohit.ai</strong><br><small>Local portfolio assistant</small></div>
+<div id="log" role="log" aria-live="polite"><p>Hi! Ask me about Rohit’s projects, skills, education or availability. I use only the information in this portfolio. Hindi and English are welcome.</p></div>
+<div class="rs-row" id="prompts"></div>
+<form><input autofocus required maxlength="300" aria-label="Ask about Rohit" placeholder="Ask about Rohit…" autocomplete="off"><button class="solid" aria-label="Send question">↑</button></form>
+</dialog>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const stages=[
+[
+['Load photo','Image file → browser preview','Start with a street photo containing a cyclist. The editor needs the pixels and image dimensions for later predictions. The preview gives you a reference for checking where a box or mask belongs.','Confirm the photo is upright and loads completely. A large image can consume significant memory before inference even begins.'],
+['Choose task','Preview → task and model','Classification describes the whole photo. Detection finds individual objects. Segmentation separates pixels belonging to a subject. These are alternative paths. You can go directly to segmentation without running detection.','For a count of bicycles choose detection. For a cutout choose segmentation. A single class label cannot describe a boundary.'],
+['Load model','Task → pretrained model','Transformers.js loads the selected model on demand in the browser. The first run includes downloading model files and preparing the runtime. A separate PyTorch pet breed experiment has its own evaluation results.','Distinguish download time from prediction time. Pet breed results cannot measure the accuracy of the editor’s segmentation.'],
+['Run inference','Pixels → task-specific predictions','The model processor prepares the photo in the format its network expects. A classifier scores labels, a detector predicts boxes and labels, and a segmentation model estimates foreground regions. For the cyclist, the mask is the useful output for editing.','Look at thin spokes and gaps between the rider’s arms. A good label score alone says nothing about whether these pixels are preserved.'],
+['Render result','Predictions → visible overlay or edit','Detection places boxes over the original image. For a cutout, the mask controls which original pixels stay visible and which show the replacement background. Partial coverage along edges blends foreground and background.','Try a contrasting background. A pale fringe or missing spokes makes boundary errors easier to see.'],
+['Verify','Edited image → visual and browser checks','Compare the result with the original at the same scale. Playwright checks the workflow from loading a sample to displaying a result. Visual inspection answers a separate question about the quality of that result.','Check more than one subject, lighting condition and background. A passing browser test confirms the workflow ran, without establishing model accuracy.']
+],
+[
+['Import file','CSV or workbook → table','FastAPI handles the dataset request and pandas reads the records. For this example, imagine three sales rows with category and revenue values of Books 120, Games 170 and Books 80.','Check the header and row count. An embedded totals row would make the later aggregation count sales twice.'],
+['Profile data','Records → column names and types','Inspect the columns before asking a question. Category is the grouping field and revenue is the numeric measure. Profiling helps identify missing cells or numbers stored as strings.','Values such as ₹120 may load as text. Confirm currency, units and missing-value handling before interpreting a total.'],
+['Ask a question','Question + schema → query plan','Ask which category earned the most revenue. The operation is to group by category, sum revenue and sort descending. The built-in sales walkthrough works without a key. Model-driven questions require a configured API key.','The highest individual sale is Games at 170. The question asks for the highest category total, which is a different calculation.'],
+['Execute SQL','Query plan → grouped rows','DuckDB runs the aggregation locally. Illustrative SQL using a table named sales — SELECT category, SUM(revenue) AS total FROM sales GROUP BY category ORDER BY total DESC. Each category now has one result row.','Books totals 120 + 80 = 200. Games totals 170. Both categories together should reconcile to the source total of 370.'],
+['Visualize','Result rows → chart and table','The interface pairs the answer with a table and chart. In this example each bar represents one category and its height represents the summed revenue. The table preserves precise values for comparison.','Books should lead by 30. Check that labels and axes show the same measure and order as the table.'],
+['Audit answer','Chart + SQL → verifiable conclusion','Read the SQL alongside the result. Verify the selected field, grouping, filters and ordering. Then trace a category back to its source rows. Here the two Books rows explain why Books wins despite a smaller individual sale.','Change the example’s 80 to 20 and repeat. Books would fall to 140 and Games would lead. This checks whether the answer follows the data.']
+]];
+const q=s=>document.querySelector(s), colors=['#b5ddfa','#cec2ff','#ffbfce','#ffc999','#f5e48d','#a6e4c5'];
+const button=(parent,title,action)=>{
+ const b=document.createElement('button');b.className='rs-btn';b.textContent=title;b.onclick=action;parent.append(b);return b
+};
+let project=0,index=0;
+function show(p,i){
+ project=p;index=i;
+ [...q('#systems').children].forEach((el,k)=>el.setAttribute('aria-pressed',p===k));
+ q('#flow').replaceChildren();
+ stages[p].forEach(([label],k)=>{
+ const b=button(q('#flow'),label,()=>{show(p,k);q('#flow').children[k].focus({preventScroll:true})});
+ b.className='';b.style.setProperty('--tone',colors[k]);b.setAttribute('aria-pressed',k===i);
+ b.insertAdjacentHTML('afterbegin','<small>0'+(k+1)+'</small>')
+ });
+ const [name,io,body,check]=stages[p][i],box=q('#blueprint');
+ box.style.setProperty('--tone',colors[i]);
+ box.innerHTML='<div><small>'+io+'</small><h3>'+name+'</h3><p>'+body+'</p><a href="'+projects[p].links[1][1]+'">Source code ↗</a></div><aside><small>How to check it</small><p>'+check+'</p></aside>';
+ q('#position').textContent=(i+1)+' / 6';
+ q('#previous').disabled=i===0;q('#previous').style.opacity=i?1:.4;
+ q('#nextStage').textContent=i===5?'Restart ↺':'Next →';
+}
+q('#previous').onclick=()=>show(project,index-1);
+q('#nextStage').onclick=()=>show(project,(index+1)%6);
+function visit(p,i=0){
+ document.querySelectorAll('.rs-panel[open]').forEach(d=>d.close());
+ show(p,i);location.hash='architecture';q('#architecture').scrollIntoView();
+}
+projects.forEach((p,k)=>{
+ button(q('#systems'),p.name,()=>show(k,0));
+ const box=q('#rProjects');
+ box.insertAdjacentHTML('beforeend','<h3>'+p.name+'</h3><p>'+p.summary+'</p><div class="rs-row">'+p.links.slice(0,2).map(([n,url])=>'<a class="rs-btn" href="'+url+'">'+n+' ↗</a>').join('')+'</div>');
+ button(box.lastElementChild,'Architecture →',()=>visit(k))
+});
+show(0,0);
+for(const [trigger,id] of [['#hire','#recruiter'],['#askR','#bot']]){
+ const d=q(id);
+ q(trigger).onclick=()=>d.showModal();
+ d.querySelector('.rs-close').onclick=()=>d.close();
+ d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))d.close()}
+}
+const log=q('#log'),input=q('#bot input');
+function say(t,mine=false){
+ const el=document.createElement('p');el.textContent=t;if(mine)el.className='mine';log.append(el);return el
+}
+let topic=null;
+function answer(raw){
+ let s=raw.trim().toLowerCase();if(!s)return;
+ // Nearest example by cosine similarity over character trigrams.
+ const grams=t=>new Set(Array.from({length:t.length-2},(_,i)=>t.slice(i,i+3)));
+ const tokens=grams(s);
+ let best=.49, intent='';
+ for(const [key,examples] of Object.entries({
+ 'about rohit':['introduce yourself','tell me about yourself','who are you','tell me about him','rohit kaun hai'],
+ education:['what is his academic background','what degree is he pursuing','where did he study','qualification','padhai'],
+ projects:['what has he built','show me his work','what have you made','what are your projects','portfolio projects'],
+ contact:['get in touch','how can i reach him','email address','sampark'],
+ skills:['what can he do','technical expertise','programming languages','what does he know','tools he uses'],
+ available:['is he looking for work','open to opportunities','can we hire him'],
+ resume:['download cv','download resume','resumé','resume'],
+ 'vision studio':['vision studio','computer vision project','photo editor'],
+ 'data analyst':['data analysis tool','data analyst ai agent','spreadsheet app']
+ })){
+ for(const sample of examples){
+ const g=grams(sample);
+ const score=[...tokens].filter(t=>g.has(t)).length/Math.sqrt(tokens.size*g.size);
+ if(score>best){best=score;intent=key}
+ }}
+ if(intent && !/vision|agent|analyst|sql|github|architect|contact|resume|skills/.test(s))s=intent;
+
+ say(raw,true);input.value='';
+ const hi=/[ऀ-ॿ]|\b(kya|kaise|batao|kaun|hai|kiya|kahan)\b/.test(s);
+ const lang=(a,b)=>hi?b:a;
+ const link=(el,title,url)=>{const a=document.createElement('a');a.href=url;a.textContent=title;el.append(document.createElement('br'),a)};
+ const v=/vision|segmen|classifi|detect|image|photo|background remov|विज़?न|फोटो/.test(s),a=/analyst|agent|sql|duckdb|sales|spreadsheet|csv|excel|डेटा/.test(s);
+ if(v||a)topic=v&&a?null:v?0:1;
+ const p=projects[topic];
+ if(/resume|résumé|\bcv\b|रेज|रिज|बायोडाटा/.test(s)){
+ const el=say(lang('Here is Rohit’s one-page résumé.','रोहित का एक पेज का रेज़्यूमे यहाँ है।'));el.append(document.createElement('br'),q('#publicCV').cloneNode(true));el.lastChild.removeAttribute('id')
+ }else if(/contact|mail|संपर्क|ईमेल|reach/.test(s))link(say(lang('Email Rohit directly.','रोहित को ईमेल करें।')),email,'mailto:'+email)
+ else if(/github|git hub|गिट|source code/.test(s))link(say('GitHub'),v||a?p?.name||'Rohit Sharma':'Rohit Sharma',(v||a)&&p?p.links[1][1]:github)
+ else if(/available|availability|intern|hiring|hire|job|नौकरी|इंटर्न/.test(s))link(say(lang('Rohit is open to AI engineering roles and internships. Ask him directly about start dates.','रोहित AI इंजीनियरिंग की नौकरी और इंटर्नशिप के लिए उपलब्ध हैं। शुरुआत की तारीख ईमेल से पूछें।')),email,'mailto:'+email)
+ else if(/education|degree|college|university|study|graduat|qualification|पढ़|कॉलेज|कहाँ|where|jaipur|location|who is rohit|about rohit|कौन|kaun/.test(s))say(lang('Rohit Sharma is a final-year B.Tech CSE (AI & ML) student at JECRC University in Jaipur, graduating in 2027 (expected).','रोहित शर्मा जयपुर की JECRC University में B.Tech CSE (AI & ML) के अंतिम वर्ष में हैं। डिग्री 2027 में पूरी होने की उम्मीद है।'))
+ else if(/skill|stack|technolog|python|स्किल/.test(s)&&!(v||a))say(q('#recruiter h3 + p').textContent)
+ else if(/architect|pipeline|workflow|आर्कि|steps/.test(s)||(!v&&!a&&/projects|प्रोजेक्ट|portfolio/.test(s))){
+ const el=say(lang('Explore the six stages of each project.','हर प्रोजेक्ट के छह चरण यहाँ देखें।'));
+ projects.forEach((item,k)=>{if(!(v||a)||k===topic){el.append(document.createElement('br'));button(el,item.name+' →',()=>visit(k))}})
+ }else if(p&&(v||a||/how|work|demo|model|test|key|it\b|kaise|कैसे/.test(s))){
+ const k=/test|verify|audit/.test(s)?5:/sql|duckdb|infer/.test(s)?3:/mask|background|chart/.test(s)?4:/model|key/.test(s)?2:0;
+ const el=say(/demo|try|start/.test(s)?p.steps:/key/.test(s)?p.faq[1]:k?stages[topic][k][2]:hi?(topic?'यह ऐप स्प्रेडशीट के सवालों का जवाब SQL, टेबल और चार्ट के साथ दिखाता है।':'Vision Studio ब्राउज़र में फोटो पहचानने, ऑब्जेक्ट खोजने और बैकग्राउंड बदलने में मदद करता है।'):p.process);
+ link(el,...p.links[0]);el.append(document.createElement('br'));const selected=topic;button(el,'Explore architecture →',()=>visit(selected,k))
+ }else say(lang('I only know Rohit’s portfolio. Try “Vision Studio”, “skills”, “education” or “contact”.','मैं सिर्फ़ रोहित के पोर्टफोलियो से जवाब देता हूँ। प्रोजेक्ट, पढ़ाई या संपर्क के बारे में पूछें।'));
+ log.scrollTop=log.scrollHeight
+}
+for(const t of ['Projects','Skills','Résumé','Contact'])button(q('#prompts'),t,()=>answer(t));
+q('#bot form').onsubmit=e=>{e.preventDefault();answer(input.value);input.focus()};
+});
+</script>
 </body></html>
