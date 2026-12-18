@@ -25,17 +25,6 @@ const projects = [
     process:'Upload a CSV or workbook, inspect the columns and ask a question. FastAPI serves the interface and DuckDB runs the query locally. The result includes a chart, a table and the SQL. The sample sales walkthrough works without an API key.',
     tags:{FastAPI:'Serves the interface and handles dataset requests.',DuckDB:'Aggregates records in a local database.',SQL:'Shows the grouping and totals behind each result.',pandas:'Reads uploaded files and profiles columns.'},
     links:[['Sales walkthrough',github+'data-analyst-ai-agent#try-the-sales-demo'],['GitHub',github+'data-analyst-ai-agent'],['Browser test',github+'data-analyst-ai-agent/actions/runs/49743272149']]
-  },
-  {
-    name:'Planning Intelligence',art:'planning',
-    summary:'Compare diamond cutting plans by yield, value and open orders, then export the final choices.',
-    steps:'Request a walkthrough by email. Mention whether you want to see order matching, plan selection or the Excel export.',
-    faq:['Which files does the dashboard use?','A CSV of cutting plans and an Excel order summary. The project is available by request. Please keep customer data out of your enquiry.'],
-     image:'assets/gem.svg', firstLine:'Planning',role:'Analytics & web development',categories:['Web engineering'],
-    problem:'One rough diamond can have dozens of cutting plans. The highest dollar value may leave an urgent order unfilled.',
-    process:'I built a browser dashboard that checks stone measurements against open orders and ranks plans by yield, value and demand. Planners can override a selection, review its allocation and export a workbook with their final choices.',
-    tags:{JavaScript:'Calculates matches and rankings in the browser.',CSV:'Groups exported stone rows into cutting plans.',Excel:'Keeps order numbers and highlights selected plans for review.'},
-    links:[['Request a demo','mailto:'+email+'?subject=Planning%20Intelligence%20demo']]
   }
 ];
 const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -71,7 +60,7 @@ const dialog=$('dialog');
 const resetSweep=installSweep($('.sweep'));
 function openProject(p){
   resetSweep();
-  $('#study').innerHTML=`<div class="mono">2026 / ${p.role}</div><h2 id="title">${p.name}</h2>
+  $('#study').innerHTML=`<div class="mono">${p.role}</div><h2 id="title">${p.name}</h2>
   <img src="assets/${p.art}.svg" alt=""><h3>The problem</h3><p>${p.problem}</p>
   <h3>How I built it</h3><p>${p.process}</p>
   <div id="tags" class="group" aria-label="Technology details"></div><small aria-live="polite"></small>
@@ -87,7 +76,7 @@ $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
 dialog.onclose=()=>lenis?.start();
 
-document.querySelectorAll('.skills [data-project]').forEach(button=>{
+document.querySelectorAll('[data-project]').forEach(button=>{
   const project=projects.find(item=>item.art===button.dataset.project);
   button.onclick=()=>openProject(project);
 });
@@ -138,7 +127,7 @@ $('#sort').onchange=()=>render(active);
 const notes={
   'TL;DR':'I’m looking for my first AI engineering role or internship. I like taking a model all the way to a screen where someone can try it with their own files.',
   'Technical stack':'Python and PyTorch for models, DuckDB and SQL for data, FastAPI for the connection to the browser. I use JavaScript and Playwright to build and test the interface.',
-  'Current obsessions':'What makes a detector miss a small object? How much of a model can I run in a browser? And how do I show someone why a particular plan ranked first?'
+  'Current obsessions':'What makes a detector miss a small object? How much of a model can I run in a browser? How can I help someone spot a misleading chart?'
 };
 choices($('#tabs'),Object.keys(notes),label=>$('#answer').textContent=notes[label]);
 

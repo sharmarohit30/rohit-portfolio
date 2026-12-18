@@ -5,24 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rohit Sharma — AI Engineer & Creative Developer in Jaipur</title>
 <meta name="description" content="Computer vision, data tools and web interfaces by Rohit Sharma, an AI engineer and creative developer based in Jaipur, India.">
-<meta name="theme-color" content="#eae3d2">
-<link rel="icon" href="assets/sun.svg">
+<meta name="theme-color" content="#f6efdf">
+<link rel="icon" href="assets/iris.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<link rel="stylesheet" href="sweep.css?v=4">
-<script defer src="sweep.js?v=4"></script>
-<script defer src="main.js?v=5"></script>
+<link rel="stylesheet" href="sweep.css?v=8">
+<script defer src="sweep.js?v=8"></script>
+<script defer src="main.js?v=8"></script>
+<script defer src="signal.js?v=8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-<a href="#top" class="brand" aria-label="Rohit Sharma home"><img src="assets/sun.svg" alt="">RS</a>
+<a href="#top" class="brand" aria-label="Rohit Sharma home"><img src="assets/iris.svg" alt="">Rohit Sharma</a>
 <div class="local mono">Jaipur, India<br><time></time> IST</div>
-<nav><a href="#work">Projects</a><a href="#craft">Skills</a><a href="#about">About</a><a href="#help">Help Centre</a></nav>
+<nav aria-label="Explore portfolio">
+<details><summary>Projects</summary><div class="menu">
+<button data-project="vision" aria-haspopup="dialog">Vision Studio <span>Image editing &amp; detection ↗</span></button>
+<button data-project="analyst" aria-haspopup="dialog">Data Analyst AI Agent <span>Spreadsheets, SQL &amp; charts ↗</span></button>
+<a href="#work">Browse both projects ↓</a></div></details>
+<details><summary>Skills</summary><div class="menu">
+<a href="#vision-skill">Computer vision <span>PyTorch &amp; OpenCV</span></a>
+<a href="#data-skill">Data analysis <span>Python, SQL &amp; DuckDB</span></a>
+<a href="#web-skill">Web interfaces <span>JavaScript &amp; CSS</span></a>
+<a href="#api-skill">APIs &amp; testing <span>FastAPI &amp; Playwright</span></a></div></details>
+<details><summary>About</summary><div class="menu">
+<a href="#about">My background <span>Computer science in Jaipur</span></a>
+<a href="#tabs" data-note="1">My technical stack</a>
+<a href="#tabs" data-note="2">Questions I’m exploring</a>
+<a href="https://github.com/sharmarohit30">GitHub profile ↗</a></div></details>
+<details><summary>Help Centre</summary><div class="menu">
+<a href="#helpTabs" data-guide="0">Vision Studio <span>Demo &amp; image upload help</span></a>
+<a href="#helpTabs" data-guide="1">Data Analyst AI Agent <span>Setup &amp; sample data</span></a>
+<a href="#bookmark">Save project links</a>
+<a href="#photos">Photo credits</a>
+<a href="#contact">Ask a question ↗</a></div></details>
+</nav>
 <a href="#contact" class="solid">Contact ↗</a>
 </header>
 <main id="main">
@@ -30,29 +52,13 @@
 <div class="intro">
 <div class="eyebrow mono"><span></span>AI Engineer &amp; Creative Developer</div>
 <h1><span>Rohit</span> <span><em>Sharma</em><b>.</b></span></h1>
-<p>I build AI tools for everyday work, from isolating a subject in a photo to finding the right cut for a diamond.</p>
+<p>I build computer vision tools that edit photos and data apps that turn spreadsheet questions into charts you can verify.</p>
 <div class="actions"><a class="solid" href="#work">View projects ↓</a><a class="under" href="https://github.com/sharmarohit30">GitHub ↗</a><a class="under" href="#about">About me ↓</a></div>
 </div>
-<figure class="collage">
-<div class="prints">
-  <a href="https://www.pexels.com/photo/palace-of-winds-during-daytime-3581369/" target="_blank" rel="noopener noreferrer" title="Photo by Sagar Soneji on Pexels">
-    <img src="assets/hawa-mahal.jpg" alt="Hawa Mahal’s pink sandstone façade in Jaipur">
-    <span class="mono">Jaipur ↗</span>
-  </a>
-  <a href="https://www.pexels.com/photo/person-with-orange-backpack-sitting-on-rock-near-lake-and-mountains-8816891/" target="_blank" rel="noopener noreferrer" title="Photo by Akhter Jan on Pexels">
-    <img src="assets/travel.avif" alt="A backpacker looking over a mountain lake">
-    <span class="mono">Travel ↗</span>
-  </a>
-  <a href="https://www.pexels.com/photo/a-person-doing-computer-programming-7988086/" target="_blank" rel="noopener noreferrer" title="Photo by Mikhail Nilov on Pexels">
-    <img src="assets/coding.jpg" alt="A programmer working at a laptop and monitor">
-    <span class="mono">Coding ↗</span>
-  </a>
-  <a href="https://www.pexels.com/photo/close-up-shot-of-a-chip-6755082/" target="_blank" rel="noopener noreferrer" title="Photo by Tima Miroshnichenko on Pexels">
-    <img src="assets/circuit.avif" alt="A close view of a chip and circuit board">
-    <span class="mono">Tech ↗</span>
-  </a>
-</div>
-<figcaption class="mono">Jaipur, India <span></span> Photography via Pexels</figcaption>
+<figure class="signal">
+<img src="assets/android.webp" width="1254" height="1254" alt="A robotic eye projecting a stream of amber light and moving data" fetchpriority="high">
+<canvas aria-hidden="true"></canvas>
+<figcaption><span class="mono">Vision / Scan</span><button id="motion" type="button" hidden>Pause ⏸</button></figcaption>
 </figure>
 <div class="heroBottom mono"><span><i></i> Open to roles &amp; internships</span><a href="#craft">Skills &amp; craft ↓</a></div>
 </section>
@@ -64,33 +70,33 @@
   <div class="sweep-card" aria-hidden="true"><img alt=""></div>
   <div id="rows"></div>
 </div>
-<div class="help-line"><span class="mono">2026 / Project index</span><a href="#help">Demos, setup &amp; project links ↗</a></div>
+<div class="help-line"><span class="mono">01 / Project index</span><a href="#help">Demos, setup &amp; project links ↗</a></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
 <div class="grid skills">
-<article>
+<article id="vision-skill">
 <div class="skill-head"><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="9"/><path d="M5 20V5H20M44 5H59V20M59 44V59H44M20 59H5V44"/><circle cx="36" cy="28" r="3" fill="currentColor"/></svg><span class="mono">01 / 04</span></div>
 <h3>Computer vision</h3>
 <p>I fine-tuned a pet breed classifier in PyTorch. For Vision Studio, I run pretrained models in the browser to detect objects and separate subjects from their backgrounds.</p>
 <ul><li>PyTorch</li><li>TorchVision</li><li>OpenCV</li><li>Transformers.js</li></ul>
 <button class="under" data-project="vision" aria-haspopup="dialog">Explore Vision Studio ↗</button>
 </article>
-<article>
+<article id="data-skill">
 <div class="skill-head"><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><path d="M5 57H59M10 49V34H18V49ZM28 49V26H36V49ZM46 49V13H54V49ZM7 25L27 14L35 17L54 4"/></svg><span class="mono">02 / 04</span></div>
 <h3>Data analysis</h3>
 <p>I use pandas to inspect uploaded spreadsheets and DuckDB to query them. Each chart comes with the rows and SQL behind it so users can check the answer.</p>
 <ul><li>Python</li><li>pandas</li><li>SQL</li><li>DuckDB</li></ul>
 <button class="under" data-project="analyst" aria-haspopup="dialog">Explore Data Analyst AI Agent ↗</button>
 </article>
-<article>
+<article id="web-skill">
 <div class="skill-head"><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="44" rx="4"/><path d="M4 21H60M11 15H13M17 15H19M24 31L17 37L24 43M40 31L47 37L40 43M34 28L30 46"/></svg><span class="mono">03 / 04</span></div>
 <h3>Web interfaces</h3>
-<p>I built a dashboard where planners can compare diamond cuts, see which orders fit and change a selection before exporting the final workbook.</p>
-<ul><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Excel</li></ul>
-<button class="under" data-project="planning" aria-haspopup="dialog">Explore Planning Intelligence ↗</button>
+<p>In Vision Studio, the same uploaded photo moves between detection, segmentation and background editing. You can try each tool without uploading the image again.</p>
+<ul><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Transformers.js</li></ul>
+<button class="under" data-project="vision" aria-haspopup="dialog">Explore Vision Studio ↗</button>
 </article>
-<article>
+<article id="api-skill">
 <div class="skill-head"><svg class="sketch" aria-hidden="true" viewBox="0 0 64 64"><circle cx="13" cy="32" r="9"/><circle cx="50" cy="12" r="8"/><circle cx="50" cy="52" r="8"/><path d="M22 32H32V12H42M32 32V52H42M47 52L49 54L54 49"/></svg><span class="mono">04 / 04</span></div>
 <h3>APIs &amp; testing</h3>
 <p>I use FastAPI to handle dataset requests and Playwright to test the sales demo from a visitor’s first click through to the results table.</p>
@@ -99,7 +105,7 @@
 </article>
 </div></section>
 <section id="about" class="wrap block"><div class="kicker mono">03 / About me</div><h2>Behind the <em>work</em></h2>
-<div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>Working on diamond cutting plans taught me how much the last step matters. A ranking only helps if the planner can see which order a stone fits, change the choice and trust the spreadsheet they take away.</p></div>
+<div class="grid"><div><p>I’m Rohit, a final-year computer science student studying AI and machine learning at JECRC University in Jaipur.</p><p>I like building tools that let people inspect what a model did. In Vision Studio, you can see the outline of a detected object. In my data app, you can read the SQL behind a chart.</p></div>
 <div class="sandbox"><div id="tabs" class="group"></div><p id="answer" aria-live="polite"></p></div></div></section>
 <section id="help" class="wrap block">
 <div class="kicker mono">04 / Project resources</div>
@@ -107,7 +113,7 @@
 <div id="helpTabs" class="group" aria-label="Choose a project"></div>
 <div class="grid resources">
 <div id="guide" aria-live="polite"></div>
-<div class="bookmarks">
+<div class="support"><div class="bookmarks">
 <h3>My project links</h3>
 <p>Save extra resources for this project on this browser only.</p>
 <ul id="saved"></ul>
@@ -118,7 +124,28 @@
 <span role="status" id="saveStatus"></span>
 </form>
 </div>
+<figure class="collage" id="photos">
+<div class="prints">
+  <a href="https://www.pexels.com/photo/palace-of-winds-during-daytime-3581369/" target="_blank" rel="noopener noreferrer" title="Photo by Sagar Soneji on Pexels">
+    <img loading="lazy" src="assets/hawa-mahal.jpg" alt="Hawa Mahal’s pink sandstone façade in Jaipur">
+    <span class="mono">Jaipur ↗</span>
+  </a>
+  <a href="https://www.pexels.com/photo/person-with-orange-backpack-sitting-on-rock-near-lake-and-mountains-8816891/" target="_blank" rel="noopener noreferrer" title="Photo by Akhter Jan on Pexels">
+    <img loading="lazy" src="assets/travel.avif" alt="A backpacker looking over a mountain lake">
+    <span class="mono">Travel ↗</span>
+  </a>
+  <a href="https://www.pexels.com/photo/a-person-doing-computer-programming-7988086/" target="_blank" rel="noopener noreferrer" title="Photo by Mikhail Nilov on Pexels">
+    <img loading="lazy" src="assets/coding.jpg" alt="A programmer working at a laptop and monitor">
+    <span class="mono">Coding ↗</span>
+  </a>
+  <a href="https://www.pexels.com/photo/close-up-shot-of-a-chip-6755082/" target="_blank" rel="noopener noreferrer" title="Photo by Tima Miroshnichenko on Pexels">
+    <img loading="lazy" src="assets/circuit.avif" alt="A close view of a chip and circuit board">
+    <span class="mono">Tech ↗</span>
+  </a>
 </div>
+<figcaption class="mono">Photo credits <span></span> Pexels ↗</figcaption>
+</figure>
+</div></div>
 <a class="under" href="#contact">Still need help? Contact Rohit ↗</a>
 </section>
 </main>
