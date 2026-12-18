@@ -101,6 +101,10 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 #reader .rs-btn{font-size:12px}
 #blueprint .diagram{grid-template-columns:1fr 24px 1fr;font-size:13px}
 }
+#architecture .diagram div:last-child small{color:#132831}
+#architecture #flow button{background-color:var(--paper)}
+#architecture #flow button:is(:hover,[aria-pressed=true]){background-color:color-mix(in srgb,var(--tone) 20%,var(--paper));color:var(--ink)}
+@media(min-width:801px){#blueprint aside{padding-right:48px}}
 </style>
 </head>
 <body id="top">
