@@ -105,6 +105,70 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 #architecture #flow button{background-color:var(--paper)}
 #architecture #flow button:is(:hover,[aria-pressed=true]){background-color:color-mix(in srgb,var(--tone) 20%,var(--paper));color:var(--ink)}
 @media(min-width:801px){#blueprint aside{padding-right:48px}}
+
+#mac{position:relative;margin:28px auto 0;max-width:1190px;background:#08090a;border:2px solid #9a9897;border-radius:26px;box-shadow:0 20px 46px -18px #0007,0 0 0 1px #111;overflow:hidden;padding:19px 14px 0;font:14px/1.4 -apple-system,BlinkMacSystemFont,Inter,sans-serif}
+#mac:before{content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;border-radius:50%;background:radial-gradient(#446688,#0a1425 50%,#262625)}
+.chin{height:clamp(24px,4vw,54px);margin:14px -14px 0;background:linear-gradient(108deg,#bcbfc2,#eceded 42%,#bfc3c5)}
+.macStand{width:20%;height:clamp(39px,6vw,84px);margin:auto;background:linear-gradient(#74777b,#c7cbce 40%,#f3f5f6 84%,#a1a4a5 89%,#eee 93%,#888);clip-path:polygon(16% 0,84% 0,88% 79%,100% 90%,100% 100%,0 100%,0 90%,12% 79%);border-radius:0 0 6px 6px}
+#desktop{background:radial-gradient(ellipse 92% 85% at 120% 115%,#162460 48%,#566bdf 68%,transparent 68.3%),radial-gradient(ellipse 120% 110% at 116% 115%,#84378c 53%,#ff906e 78%,#ffd79a 83%,transparent 83.3%),radial-gradient(ellipse 105% 98% at -20% 120%,#241562 50%,#8a84ff 82%,transparent 82.4%),linear-gradient(125deg,#1b407d,#669dea 30%,#f1c8f8 70%,#f69280);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:clamp(450px,48vw,600px)}
+#desktop [hidden]{display:none!important}
+.menubar{display:flex;align-items:center;color:#101525;background:#ffffffb8;font-size:12px;gap:20px;padding:5px 16px;width:100%}
+#macClock{margin-left:auto;font-variant-numeric:tabular-nums}
+.workbench{width:93%;margin:2.3% auto 0;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--paper) 91%,transparent);box-shadow:0 14px 42px #110a384a,0 0 0 1px #14121933;backdrop-filter:blur(18px);--edge:#17202e25;--paper:#fffdfa;--ink:#192332;--mute:#39465b;--rust:#834520;--rule:1px solid var(--edge);color:var(--ink)}
+[data-theme=dark] .workbench{--paper:#1c1d24;--ink:#f9f8fe;--mute:#d4d6e5;--rust:#ffa990;--edge:#ffffff26}
+#windowBar{display:flex;align-items:center;padding:10px 16px;border-bottom:var(--rule);gap:14px}
+.dots{display:flex;gap:7px}
+.dots button{background:#ff6059;color:transparent;border:1px solid #0002;width:15px;height:15px;border-radius:50%;font:bold 12px/12px Arial}
+.dots button:nth-child(2){background:#ffbd44}
+.dots button:nth-child(3){background:#28c840}
+.dots:hover button,.dots button:focus-visible{color:#233043}
+#systems{margin:0 auto;gap:2px;background:#8882;padding:3px;border-radius:10px;flex-wrap:nowrap}
+#systems button,#mac #reader button{border-radius:7px;font-size:13px;padding:6px 13px;border:0}
+#systems button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #0003}
+#mac #mapGrid{gap:0;grid-template-columns:minmax(264px,32%) minmax(0,1fr);align-items:stretch}
+#mac #flow{padding:18px 14px;justify-content:center}
+#mac #flow button{background:transparent;border-color:transparent;padding:6px 10px;border-radius:9px;font-size:14px}
+#mac #flow button:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--tone) 23%,var(--paper));border-color:color-mix(in srgb,var(--tone) 50%,transparent)}
+#mac #flow b{padding:6px;border-radius:8px}
+#mac .connector{font:11px/1.2 -apple-system,Arial,sans-serif;margin-left:32px;gap:10px}
+#mac .connector svg{height:24px!important}
+#mac #reader{border:0;border-left:var(--rule);border-radius:0;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+#mac #blueprint{padding:22px 26px 0}
+#mac #blueprint h3{font:650 clamp(24px,2.2vw,34px)/1.15 -apple-system,Inter,sans-serif;letter-spacing:-.04em;margin:6px 0}
+#mac #blueprint p{font:inherit;line-height:1.52;margin:7px 0;max-width:none}
+#mac #blueprint aside{padding:1px 12px;border-left:3px solid var(--tone);margin:12px 0}
+#mac #blueprint .diagram{padding:12px 0;margin:10px 0}
+#mac #blueprint .diagram div{padding:10px 5px}
+#mac #reader .rs-row{padding:10px 18px}
+#mac #reader #nextStage,#restoreMac{background:#1862cc;color:white}
+#restoreMac{padding:14px 20px;border-radius:12px;box-shadow:0 8px 32px #0004}
+#macDock{display:flex;gap:9px;border-radius:16px;border:1px solid #ffffff64;background:#ffffff48;padding:6px;margin:14px auto 8px;box-shadow:0 4px 20px #1113}
+#macDock>*{background:linear-gradient(#6edfff,#145ce5);border-radius:10px;padding:7px;box-shadow:inset 0 1px 1px #fff9,0 2px 4px #0003;transition:transform .18s}
+#macDock>*:hover{transform:translateY(-4px)}
+#macDock svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;display:block}
+#macDock #dockData{background:linear-gradient(#76dd92,#17813d)}
+#macDock #dockMap{background:linear-gradient(#ffba53,#e45530)}
+#macDock #dockCode{background:linear-gradient(#535b73,#12131b)}
+#desktop.expanded .workbench{width:100%;margin:0;border-radius:0;flex:1}
+#allStages{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#allStages button{padding:16px;border-radius:12px;background:var(--paper);text-align:left;border-left:5px solid var(--tone);white-space:pre-line;line-height:1.6}
+#allStages button:hover{box-shadow:0 0 0 1px var(--ink)}
+@media(max-width:800px){
+#architecture{width:96%}#architecture>h2,#architecture>p,#architecture>.kicker{margin-inline:4%}
+#mac{padding:13px 5px 0;border-radius:16px}#mac:before{top:3px}
+#mac .chin{margin-top:6px}#mac .workbench{width:96%}
+#mac #mapGrid,#allStages{grid-template-columns:minmax(0,1fr)}
+#mac #flow{padding:9px;grid-template-columns:1fr 18px 1fr 18px 1fr}
+#mac #flow button{font-size:12px;padding:5px 0}
+#mac .connector{margin:0}
+#mac #reader{border:0}#mac #blueprint{padding:15px 13px 0}
+#mac #reader .rs-row{padding:9px}
+#windowBar{flex-wrap:wrap;padding:9px;gap:8px}
+.menubar{gap:10px;font-size:11px;padding:6px 8px}
+#systems button,#mac #reader button{font-size:12px;padding:6px 8px;gap:4px}
+#macDock{margin:9px auto}
+}
+@media(max-width:510px){#macClock{display:none}.menubar strong{margin-right:auto}#systems{width:100%}#systems button{flex:auto}#systems button:before{display:none}.dots{gap:10px}.dots button{width:19px;height:19px;color:#222}}
 </style>
 </head>
 <body id="top">
@@ -163,11 +227,25 @@ header>.solid{margin-left:10px} .rs-panel h3{letter-spacing:normal} #architectur
 <section class="wrap block" id="architecture">
 <div class="kicker mono">Inside the code / Interactive guide</div>
 <h2>Project <em>architecture</em></h2>
-<p>Choose a project and follow one example from input to result. Select any stage to see what changes and how to check it.</p>
-<div class="rs-row" id="systems"></div>
+<p>Choose a project, then select a step to see what goes in, what changes and how to check the result.</p>
+<div id="mac">
+<div id="desktop">
+<div class="menubar"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M17 1c0 3-2 5-5 5 0-3 2-5 5-5M20 8c-4 3-3 8 1 9-4 9-6 4-9 4s-5 5-9-5C0 8 6 4 10 7c3 2 5-4 10 1"/></svg><strong>Architecture</strong><button id="overview">Overview</button><button id="walk">Start over</button><span id="macClock"></span></div>
+<div class="workbench">
+<div id="windowBar"><div class="dots"><button title="Close project and reset" aria-label="Close project" id="exitMac">×</button><button title="Minimize" aria-label="Minimize" id="foldMac">−</button><button title="Expand window" aria-label="Expand window" aria-pressed="false" id="zoomMac">⤢</button></div>
+<div class="rs-row" id="systems"></div></div>
 <div id="mapGrid"><div id="flow" role="group" aria-label="Processing stages"></div>
 <div id="reader"><div id="blueprint" aria-live="polite"></div>
 <div class="rs-row"><button class="rs-btn" id="previous">← Previous</button><span class="mono" id="position"></span><button class="rs-btn" id="nextStage">Next →</button></div></div></div>
+<div id="allStages" hidden></div>
+</div>
+<button id="restoreMac" hidden>Open Architecture</button>
+<div id="macDock" aria-label="Project shortcuts">
+<button id="dockVision" title="Vision Studio" aria-label="Open Vision Studio architecture"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="4"/></svg></button>
+<button id="dockData" title="Data Analyst AI Agent" aria-label="Open Data Analyst architecture"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M5 20V11M12 20V4M19 20V8"/></svg></button>
+<button id="dockMap" title="View all steps" aria-label="View all steps"><svg viewBox="0 0 24 24"><path d="M4 3h7v6H4zM13 15h7v6h-7zM7 9v9h6"/></svg></button>
+<a id="dockCode" title="Open repository" aria-label="Open project repository" href="https://github.com/sharmarohit30"><svg viewBox="0 0 24 24"><path d="M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21"/></svg></a>
+</div></div><div class="chin"></div></div><div class="macStand" aria-hidden="true"></div>
 </section>
 <section id="craft" class="wrap block"><div class="kicker mono">02 / Capabilities</div>
 <h2>Skills &amp; <em>craft</em></h2>
@@ -314,7 +392,43 @@ const explanations=[
 ];
 const checks=['Check that the app shows all 192 rows. A precomputed total in an uploaded file could double the answer.','Confirm that revenue is numeric and all rows use the same currency.','A maximum finds one large sale. A grouped sum identifies the category that earned the most overall.','Check that the result contains one row for each of the four categories.','Verify the first bar against the table. Electronics exceeds Home by 1,534,631.','The Chromium walkthrough checks that Electronics ranks first. Try a monthly breakdown to see how the same data changes over time.'];
 stages.forEach((group,p)=>group.forEach((s,i)=>{if(p||i)s[2]=explanations[p][i];if(p)s[3]=checks[i]}));
+const desk=q('#desktop'),win=q('#architecture .workbench'),restore=q('#restoreMac'),all=q('#allStages');
+function macClock(){q('#macClock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST'}
+macClock();setInterval(macClock,30000);
+function openMac(overview=false){
+ win.hidden=false;restore.hidden=true;
+ all.hidden=!overview;q('#mapGrid').hidden=overview;
+ q('#overview').textContent=overview?'Details':'Overview';
+ if(overview){
+ all.replaceChildren();
+ stages[project].forEach(([name,io],i)=>{
+ const item=button(all,'0'+(i+1)+'   '+name+'\n'+io,()=>show(project,i));
+ item.className='';item.style.setProperty('--tone',colors[i]);
+ });
+ }
+}
+function expandMac(on){
+ desk.classList.toggle('expanded',on);
+ q('#zoomMac').setAttribute('aria-pressed',on);
+ q('#zoomMac').title=on?'Restore size':'Expand window';
+}
+function foldMac(reset){
+ if(reset){show(project,0);expandMac(false)}
+ win.hidden=true;restore.hidden=false;
+ restore.textContent=(reset?'Open ':'Resume ')+projects[project].name;
+ restore.focus({preventScroll:true});
+}
+q('#overview').onclick=()=>openMac(win.hidden||all.hidden);
+q('#walk').onclick=()=>show(project,0);
+q('#exitMac').onclick=()=>foldMac(true);
+q('#foldMac').onclick=()=>foldMac(false);
+q('#zoomMac').onclick=()=>expandMac(!desk.classList.contains('expanded'));
+restore.onclick=()=>openMac(!all.hidden);
+q('#dockVision').onclick=()=>show(0,0);
+q('#dockData').onclick=()=>show(1,0);
+q('#dockMap').onclick=()=>openMac(true);
 function show(p,i){
+ openMac();q('#dockCode').href=projects[p].links[1][1];
  project=p;index=i;
  [...q('#systems').children].forEach((el,k)=>el.setAttribute('aria-pressed',p===k));
  const flow=q('#flow');
@@ -337,7 +451,7 @@ q('#previous').onclick=()=>show(project,index-1);
 q('#nextStage').onclick=()=>show(project,(index+1)%6);
 function visit(p,i=0){
  document.querySelectorAll('.rs-panel[open]').forEach(d=>d.close());
- show(p,i);location.hash='architecture';q('#architecture').scrollIntoView();
+ show(p,i);location.hash='architecture';q('#mac').scrollIntoView({block:'start'});
 }
 projects.forEach((p,k)=>{
  button(q('#systems'),p.name,()=>show(k,0));
