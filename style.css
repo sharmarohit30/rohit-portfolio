@@ -121,12 +121,12 @@ article:hover .sketch>*{stroke-dasharray:240;animation:trace .88s ease-out}
 }
 #study .under{overflow-wrap:anywhere;max-width:100%}
 
-.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;gap:clamp(4px,.65vw,10px)}
-.prints a{display:block;position:relative;aspect-ratio:1;min-width:0}
+.prints{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));isolation:isolate;gap:clamp(4px,.65vw,10px)}
+.prints a{display:block;position:relative;aspect-ratio:1.35;min-width:0}
 .prints img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
  pointer-events:none;transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .3s}
-.prints a:nth-child(3n+1) img{transform-origin:15% center}
-.prints a:nth-child(3n) img{transform-origin:85% center}
+.prints a:nth-child(6n+1) img{transform-origin:15% center}
+.prints a:nth-child(6n) img{transform-origin:85% center}
 .prints a:is(:hover,:focus-visible){z-index:2}
 .prints a:is(:hover,:focus-visible) img{transform:scale(1.75);box-shadow:0 0 0 3px var(--paper),0 12px 28px #08191355}
 .heroBottom{grid-column:1/-1;margin:36px 0 22px}
@@ -182,7 +182,7 @@ nav details:nth-last-child(-n+2) .menu{left:auto;right:-18px}
 .menu span{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .skills article:target{background:#ffe1bb;box-shadow:inset 4px 0 var(--rust)}
 .support{min-width:0}
-#photos{width:100%;margin:38px auto 0;scroll-margin-top:60px}
+#photos{width:100%;margin:32px auto;scroll-margin-top:60px}
 /* Light passes over the portrait and behind the page typography. */
 body{isolation:isolate;overflow-x:clip}
 #rays{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -218,4 +218,11 @@ body{isolation:isolate;overflow-x:clip}
 @media(max-width:370px){
  nav summary{gap:3px}
  .brand{font-size:22px}
+}
+
+@media(max-width:760px){
+ .prints{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .prints a:nth-child(n) img{transform-origin:center}
+ .prints a:nth-child(4n+1) img{transform-origin:left center}
+ .prints a:nth-child(4n) img{transform-origin:right center}
 }
