@@ -84,7 +84,11 @@ function openProject(p){
   dialog.scrollTop=0;
 }
 $('#close').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
+dialog.onclick=e=>{
+  if(e.target!==dialog||e.detail===0)return;
+  const {left,right,top,bottom}=dialog.getBoundingClientRect();
+  if(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)dialog.close();
+};
 dialog.onclose=()=>lenis?.start();
 
 document.querySelectorAll('.skills [data-project]').forEach(button=>{
