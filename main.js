@@ -11,9 +11,9 @@ const projects = [
     faq:['Why does the first image take longer?','The browser downloads the model on first use. Keep the page open until it finishes, then try a smaller photo if your device is short on memory.'],
      image:'assets/camera.svg', firstLine:'Vision', role:'Computer vision', categories:['AI/ML','Web engineering'],
     problem:'Getting a subject out of a photo used to mean switching tools to identify it, trace its outline and edit the background.',
-    process:'I put classification, detection and segmentation in one editor. The browser loads pretrained models on demand. I use test photos to check the full path from file upload to a visible prediction.',
+    process:'I put classification, detection and segmentation in one editor. The browser loads pretrained models on demand. In a separate 128-image COCO test, pretrained Mask R-CNN scored 55.00% box mAP and 49.35% mask mAP at IoU 0.50–0.95. Both one-epoch fine-tuning runs scored lower. These results cover the offline experiment only.',
     tags:{'Transformers.js':'Runs pretrained models in the browser.',PyTorch:'I used PyTorch to fine-tune a separate pet breed classifier.',Playwright:'Checks detection, classification and segmentation on sample photos.'},
-    links:[['Live demo','https://sharmarohit30.github.io/vision-studio/'],['GitHub',github+'vision-studio'],['Model results',github+'vision-studio/blob/main/results/oxford-pets-test.json']]
+    links:[['Live demo','https://sharmarohit30.github.io/vision-studio/'],['GitHub',github+'vision-studio'],['Evaluation results',github+'vision-studio/tree/main/results']]
   },
   {
     name:'Data Analyst AI Agent',art:'analyst',
