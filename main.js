@@ -184,6 +184,13 @@ const bookmark=$('#bookmark'), feedback=$('#saveStatus');
 let selectedProject, bookmarks=[];
 function saveLinks(next){
   try{
+    const current=readLinks(selectedProject);
+    if(JSON.stringify(current)!==JSON.stringify(bookmarks)){
+      bookmarks=current;
+      showLinks();
+      feedback.textContent='Saved links changed in another tab. Review the updated list and try again.';
+      return false;
+    }
     localStorage.setItem('portfolio.links.'+selectedProject.art,JSON.stringify(next));
     bookmarks=next;
     showLinks();
