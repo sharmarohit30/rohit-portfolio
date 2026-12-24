@@ -58,6 +58,12 @@ function choices(container,labels,select){
 
 const dialog=$('dialog');
 const resetSweep=installSweep($('.sweep'));
+function setProjectLink(project){
+  const url=new URL(location.href);
+  if(project)url.searchParams.set('project',project.art);
+  else url.searchParams.delete('project');
+  history.replaceState(history.state,'',url);
+}
 function openProject(p){
   resetSweep();
   $('#study').innerHTML=`<div class="mono">${p.role}</div><h2 id="title">${p.name}</h2>
@@ -70,11 +76,15 @@ function openProject(p){
   for(const item of readLinks(p)) $('#study .actions').append(resourceLink(item));
   lenis?.stop();
   dialog.showModal();
+  setProjectLink(p);
   dialog.scrollTop=0;
 }
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()};
-dialog.onclose=()=>lenis?.start();
+dialog.onclose=()=>{
+  lenis?.start();
+  setProjectLink(null);
+};
 
 document.querySelectorAll('[data-project]').forEach(button=>{
   const project=projects.find(item=>item.art===button.dataset.project);
@@ -257,3 +267,8 @@ bookmark.onsubmit=event=>{
     feedback.textContent='Saved for '+selectedProject.name+'.';
   }
 };
+
+// Resolve only known project IDs. Shared URLs never supply dialog markup.
+const requestedProject=new URL(location.href).searchParams.get('project');
+const linkedProject=projects.find(p=>p.art===requestedProject);
+if(linkedProject)openProject(linkedProject);
