@@ -184,7 +184,11 @@ const bookmark=$('#bookmark'), feedback=$('#saveStatus');
 let selectedProject, bookmarks=[];
 function saveLinks(next){
   try{
-    const current=readLinks(selectedProject);
+    const current=readLinks(selectedProject,true);
+    if(current===null){
+      feedback.textContent='Some saved links could not be read. No changes were saved.';
+      return false;
+    }
     if(JSON.stringify(current)!==JSON.stringify(bookmarks)){
       bookmarks=current;
       showLinks();
@@ -207,11 +211,13 @@ function safeURL(value){
   }catch{}
   return null;
 }
-function readLinks(p){
+function readLinks(p,forWrite=false){
   try{
-    const saved=JSON.parse(localStorage.getItem('portfolio.links.'+p.art)||'[]');
-    return saved.filter(item=>typeof item?.label==='string' && safeURL(item.url));
-  }catch{return []}
+    const saved=JSON.parse(localStorage.getItem('portfolio.links.'+p.art)??'[]');
+    if(!Array.isArray(saved))return forWrite?null:[];
+    const valid=saved.filter(item=>typeof item?.label==='string' && typeof item.url==='string' && safeURL(item.url));
+    return forWrite && valid.length!==saved.length?null:valid;
+  }catch{return forWrite?null:[]}
 }
 function resourceLink({label,url}){
   const link=document.createElement('a');
