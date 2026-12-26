@@ -165,14 +165,23 @@ form.onsubmit=async e=>{
   submit.disabled=true;
   submit.textContent='Sending…';
   result.textContent='';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
   try{
-    const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+    const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
     if(!response.ok)throw Error();
-    form.reset();
-    result.textContent='Message sent. Thanks for getting in touch!';
+    const current=new FormData(form);
+    const edited=['name','email','message'].some(key=>current.get(key)!==data.get(key));
+    if(edited){
+      result.textContent='Original message sent. Your latest edits are still here and have not been sent.';
+    }else{
+      form.reset();
+      result.textContent='Message sent. Thanks for getting in touch!';
+    }
   }catch{
     result.textContent='Delivery couldn’t be confirmed. Please email me directly or try again.';
   }finally{
+    clearTimeout(timer);
     submit.disabled=false;
     submit.textContent='Send message ↗';
   }
