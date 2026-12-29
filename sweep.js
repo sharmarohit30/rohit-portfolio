@@ -7,6 +7,7 @@ function installSweep(stage) {
   const card = stage.querySelector('.sweep-card');
   const subject = card.querySelector('img');
   const motion = matchMedia('(hover:hover) and (pointer:fine)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let current, frame, lastTime, x, y, targetX, targetY, tilt = 0;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
@@ -35,7 +36,7 @@ function installSweep(stage) {
   }
 
   function track(event){
-    if(!motion.matches || event.pointerType === 'touch') return;
+    if(!motion.matches || reduced.matches || event.pointerType === 'touch') return reset();
     const link = event.target.closest('[data-image]');
     if(!link) return reset();
     const bounds = stage.getBoundingClientRect();
@@ -56,7 +57,7 @@ function installSweep(stage) {
       void card.offsetWidth;
       card.classList.add('show');
     }
-    if(!frame && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    if(!frame){
       lastTime = performance.now() - 16.67;
       draw(performance.now());
     }
@@ -71,6 +72,9 @@ function installSweep(stage) {
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape') reset();
   });
+  // A stationary pointer can leave a project when the page scrolls.
+  window.addEventListener('scroll', reset, {passive:true, capture:true});
+  reduced.addEventListener('change', reset);
   motion.addEventListener('change', reset);
   return reset;
 }
