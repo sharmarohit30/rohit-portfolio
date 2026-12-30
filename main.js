@@ -271,4 +271,8 @@ bookmark.onsubmit=event=>{
 // Resolve only known project IDs. Shared URLs never supply dialog markup.
 const requestedProject=new URL(location.href).searchParams.get('project');
 const linkedProject=projects.find(p=>p.art===requestedProject);
-if(linkedProject)openProject(linkedProject);
+if(linkedProject){
+  // Give a shared URL the same keyboard return target as opening its row.
+  linkedProject.row.focus({preventScroll:true});
+  openProject(linkedProject);
+}
