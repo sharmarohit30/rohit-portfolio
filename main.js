@@ -182,7 +182,7 @@ form.onsubmit=async e=>{
 // Render visitor-supplied values with DOM properties, never as HTML.
 const bookmark=$('#bookmark'), feedback=$('#saveStatus');
 let selectedProject, bookmarks=[];
-function saveLinks(next){
+function saveLinks(next,addedURL){
   try{
     const current=readLinks(selectedProject,true);
     if(current===null){
@@ -193,6 +193,10 @@ function saveLinks(next){
       bookmarks=current;
       showLinks();
       feedback.textContent='Saved links changed in another tab. Review the updated list and try again.';
+      return false;
+    }
+    if(addedURL && current.some(item=>item.url===addedURL)){
+      feedback.textContent='Already saved for this project.';
       return false;
     }
     localStorage.setItem('portfolio.links.'+selectedProject.art,JSON.stringify(next));
@@ -264,8 +268,7 @@ bookmark.onsubmit=event=>{
   const label=bookmark.elements.label.value.trim();
   const url=safeURL(bookmark.elements.url.value.trim());
   if(!label||!url){feedback.textContent='Enter a name and a valid HTTPS address.';return}
-  if(bookmarks.some(item=>item.url===url)){feedback.textContent='Already saved for this project.';return}
-  if(saveLinks([...bookmarks,{label,url}])){
+  if(saveLinks([...bookmarks,{label,url}],url)){
     bookmark.reset();
     feedback.textContent='Saved for '+selectedProject.name+'.';
   }
