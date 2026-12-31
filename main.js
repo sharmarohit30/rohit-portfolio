@@ -182,8 +182,23 @@ form.onsubmit=async e=>{
 // Render visitor-supplied values with DOM properties, never as HTML.
 const bookmark=$('#bookmark'), feedback=$('#saveStatus');
 let selectedProject, bookmarks=[];
-function saveLinks(next){
+function saveLinks(next,addedURL){
   try{
+    const current=readLinks(selectedProject,true);
+    if(current===null){
+      feedback.textContent='Some saved links could not be read. No changes were saved.';
+      return false;
+    }
+    if(JSON.stringify(current)!==JSON.stringify(bookmarks)){
+      bookmarks=current;
+      showLinks();
+      feedback.textContent='Saved links changed in another tab. Review the updated list and try again.';
+      return false;
+    }
+    if(addedURL && current.some(item=>item.url===addedURL)){
+      feedback.textContent='Already saved for this project.';
+      return false;
+    }
     localStorage.setItem('portfolio.links.'+selectedProject.art,JSON.stringify(next));
     bookmarks=next;
     showLinks();
@@ -200,11 +215,13 @@ function safeURL(value){
   }catch{}
   return null;
 }
-function readLinks(p){
+function readLinks(p,forWrite=false){
   try{
-    const saved=JSON.parse(localStorage.getItem('portfolio.links.'+p.art)||'[]');
-    return saved.filter(item=>typeof item?.label==='string' && safeURL(item.url));
-  }catch{return []}
+    const saved=JSON.parse(localStorage.getItem('portfolio.links.'+p.art)??'[]');
+    if(!Array.isArray(saved))return forWrite?null:[];
+    const valid=saved.filter(item=>typeof item?.label==='string' && typeof item.url==='string' && safeURL(item.url));
+    return forWrite && valid.length!==saved.length?null:valid;
+  }catch{return forWrite?null:[]}
 }
 function resourceLink({label,url}){
   const link=document.createElement('a');
@@ -251,8 +268,7 @@ bookmark.onsubmit=event=>{
   const label=bookmark.elements.label.value.trim();
   const url=safeURL(bookmark.elements.url.value.trim());
   if(!label||!url){feedback.textContent='Enter a name and a valid HTTPS address.';return}
-  if(bookmarks.some(item=>item.url===url)){feedback.textContent='Already saved for this project.';return}
-  if(saveLinks([...bookmarks,{label,url}])){
+  if(saveLinks([...bookmarks,{label,url}],url)){
     bookmark.reset();
     feedback.textContent='Saved for '+selectedProject.name+'.';
   }
