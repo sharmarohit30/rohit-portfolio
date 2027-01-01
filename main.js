@@ -147,7 +147,9 @@ $('#copy').onclick=async()=>{
   toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);
 };
 const form=$('#message'), submit=form.querySelector('button'), result=$('#result');
-const remote=form.action.startsWith('https://formspree.io/f/');
+// Use the existing email draft path if a timed request isn't supported.
+const remote=form.action.startsWith('https://formspree.io/f/') &&
+  typeof fetch==='function' && typeof AbortController==='function';
 if(remote)submit.textContent='Send message ↗';
 const message=form.elements.message;
 message.oninput=()=>message.setCustomValidity(message.value.trim().length<10?'Please write at least 10 characters.':'');
