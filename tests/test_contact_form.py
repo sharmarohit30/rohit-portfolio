@@ -54,6 +54,17 @@ def test_contact_form():
         page.evaluate("window.finish(true)")
         expect(result).to_contain_text("Message sent")
         expect(message).to_have_value("")
+        # Simulate a browser without cancellable requests.
+        page.add_init_script("window.AbortController = undefined")
+        page.reload()
+        form.locator("[name=name]").fill("Example")
+        form.locator("[name=email]").fill("example@example.org")
+        message.fill("Offline draft")
+        button.click()
+        expect(button).to_be_enabled()
+        expect(result).to_contain_text("email app")
+        expect(message).to_have_value("Offline draft")
+        assert page.evaluate("window.submitted === undefined")
         browser.close()
 
 
